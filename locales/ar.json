@@ -50,7 +50,7 @@
       "CtrlPlusd": "تحرك نصف شاشه للامام",
       "percent": "تحريك للخانة المطابقة (الأزواج الافتراضية المدعومة: '()', '{}', '[]' - استخدم :h matchpairs لمزيد من المعلومات) "
     },
-    "tip": "Prefix a cursor movement command with a number to repeat it. For example, <kbd>4j</kbd> moves down 4 lines."
+    "tip": "ضع رقمًا قبل أمر تحريك المؤشر لتكراره. مثلًا، ينقل الأمر <kbd>4j</kbd> المؤشر أربعة أسطر إلى الأسفل."
   },
   "insertMode": {
     "title": "وضع الإدراج (الإضافه) - إضافة الكلام",
