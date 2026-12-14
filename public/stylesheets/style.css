@@ -2,7 +2,7 @@
   color-scheme: light;
   --page-bg: #fff;
   --page-text: #000;
-  --heading: inherit;
+  --heading: #000;
   --brand: #c93636;
   --link: #164eb6;
   --surface: #f8f8f8;
@@ -230,6 +230,10 @@ kbd {
   html,
   body {
     height: 90%;
+  }
+
+  :root {
+    color-scheme: light;
   }
 
   body {
