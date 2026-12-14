@@ -9,6 +9,7 @@ const indexRouter = require("./routes/index");
 const langRouter = require("./routes/lang");
 const { directory, locales, metaData } = require("./locales");
 const packageJson = require("./package.json");
+const { sponsorConfig } = require("./lib/sponsorship");
 
 const app = express();
 
@@ -33,6 +34,8 @@ hbs.registerHelper("splitFirst", function (title) {
 });
 
 app.set("packageVersion", packageJson.version);
+app.locals.sponsor = sponsorConfig();
+app.locals.sponsorInvitation = process.env.SPONSOR_INVITATION_ENABLED !== "false";
 app.set("languagesMetaData", metaData);
 
 app.engine(
@@ -47,6 +50,12 @@ app.engine(
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "hbs");
 app.use(i18n.init);
+app.use(function (req, res, next) {
+  // Do not contaminate production statistics with local or preview traffic.
+  res.locals.webAnalytics = process.env.WEB_ANALYTICS_ENABLED !== "false" &&
+    req.hostname === "vim.rtorr.com";
+  next();
+});
 app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -58,6 +67,8 @@ app.use(function (req, res, next) {
   next(createError(404));
 });
 app.use(function (err, req, res, next) {
+  res.locals.webAnalytics = false;
+  res.locals.cheatSheetPage = false;
   res.locals.message = err.message;
   res.locals.error = req.app.get("env") === "development" ? err : {};
   res.status(err.status || 500);

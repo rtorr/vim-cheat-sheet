@@ -3,9 +3,20 @@ var router = express.Router();
 
 router.get('/', function(req, res) {
   res.render('index', {
+    cheatSheetPage: true,
     locale: 'en_us',
     languagesMetaData: req.app.get('languagesMetaData'),
     version: req.app.get('packageVersion')
+  });
+});
+
+router.get('/sponsor/', function(req, res) {
+  res.render('sponsor', {
+    locale: 'en_us',
+    languagesMetaData: req.app.get('languagesMetaData'),
+    version: req.app.get('packageVersion'),
+    sponsor: null,
+    sponsorshipPage: true
   });
 });
 

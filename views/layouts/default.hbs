@@ -5,12 +5,12 @@
   <meta charSet="utf-8" />
   <meta http-equiv="x-ua-compatible" content="ie=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>{{__ 'page_title'}}</title>
+  <title>{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet{{else}}{{__ 'page_title'}}{{/if}}</title>
   <link rel="shortcut icon" href="/images/icons/icon-48x48.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#FA4949" />
   <meta http-equiv="cache-control" content="max-age=600" />
-  <meta name="description" content="Explore vim.rtorr.com for an extensive Vim cheat sheet, offering clear, concise commands and shortcuts for Vim users. Whether you're a beginner or an experienced developer, find tips and tricks to enhance your coding efficiency in Vim.">
+  <meta name="description" content="{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
   <link rel="apple-touch-icon" sizes="48x48" href="/images/icons/icon-48x48.png" />
   <link rel="apple-touch-icon" sizes="72x72" href="/images/icons/icon-72x72.png" />
   <link rel="apple-touch-icon" sizes="96x96" href="/images/icons/icon-96x96.png" />
@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" sizes="384x384" href="/images/icons/icon-384x384.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="/images/icons/icon-512x512.png" />
   <link rel='stylesheet' href='/stylesheets/style.css' />
+  <link rel='stylesheet' href='/stylesheets/sponsorship.css' />
 </head>
 
 <body>
@@ -34,6 +35,7 @@
       </div>
     </div>
     <div class="container">
+      {{> sponsorship}}
       <main>{{{body}}}</main>
       <div>
         <div id="footer" class="grid-block" lang="en" dir="ltr">
@@ -79,6 +81,7 @@
                     </a>
                     .
                   </p>
+                  <p><a href="/sponsor/">Sponsor Vim Cheat Sheet</a></p>
                   <h3>Other places to find this document</h3>
                   <p>
                     This document was embedded in
@@ -133,6 +136,11 @@
       });
     }
   </script>
+  {{#if webAnalytics}}
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68816a6962844eb982f64d15bd49579d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+  {{/if}}
 </body>
 
 </html>
