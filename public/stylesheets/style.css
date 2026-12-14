@@ -423,3 +423,15 @@ kbd {
 
   /* Additional overrides as needed */
 }
+
+/* Preserve command order and mirror the cheat-sheet columns for RTL locales. */
+[dir="rtl"] .commands-container .grid-block,
+[dir="rtl"] .commands-container .grid-lg-1-3 {
+  float: right;
+}
+
+kbd,
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
