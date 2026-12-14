@@ -24,6 +24,7 @@ test("sponsorship is opt-in, bounded and HTTPS-only", () => {
 test("sponsorship page and optional banner render correctly", async t => {
   const app = require("../app");
   app.locals.sponsor = null;
+  app.locals.sponsorInvitation = true;
   const server = app.listen(0, "127.0.0.1");
   t.after(() => new Promise(resolve => {
     server.close(resolve);
@@ -39,11 +40,19 @@ test("sponsorship page and optional banner render correctly", async t => {
   const disabled = await page("/");
   assert.doesNotMatch(disabled, /class="sponsorship-banner sponsorship-live"/);
   assert.match(disabled, /href="\/sponsor\/"/);
+  assert.match(disabled, /class="sponsorship-banner sponsorship-invitation"/);
+  assert.match(disabled, /Reach developers worldwide\./);
+  assert.match(disabled, /Become a sponsor/);
+  assert.match(await page("/lang/ar/"), /class="sponsorship-banner sponsorship-invitation"/);
+  app.locals.sponsorInvitation = false;
+  assert.doesNotMatch(await page("/"), /class="sponsorship-banner sponsorship-invitation"/);
+  app.locals.sponsorInvitation = true;
   app.locals.sponsor = sponsorConfig({...env, SPONSOR_NAME: "<script>example</script>"});
   for (const route of ["/", "/lang/ar/", "/lang/ja/"]) {
     const html = await page(route);
     assert.match(html, /class="sponsorship-banner sponsorship-live"/);
     assert.match(html, /rel="sponsored noopener noreferrer"/);
+    assert.doesNotMatch(html, /class="sponsorship-banner sponsorship-invitation"/);
     assert.match(html, /&lt;script&gt;example&lt;\/script&gt;/);
     assert.doesNotMatch(html, /<script>example<\/script>/);
   }
@@ -51,4 +60,7 @@ test("sponsorship page and optional banner render correctly", async t => {
   assert.match(info, /<title>Sponsor Vim Cheat Sheet<\/title>/);
   assert.match(info, /Sponsored · Example/);
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-live"/);
+  assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-invitation"/);
+  app.locals.sponsor = null;
+  assert.doesNotMatch(await page("/sponsor/"), /class="sponsorship-banner sponsorship-invitation"/);
 });
