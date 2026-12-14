@@ -35,6 +35,7 @@ hbs.registerHelper("splitFirst", function (title) {
 
 app.set("packageVersion", packageJson.version);
 app.locals.sponsor = sponsorConfig();
+app.locals.sponsorInvitation = process.env.SPONSOR_INVITATION_ENABLED !== "false";
 app.set("languagesMetaData", metaData);
 
 app.engine(
