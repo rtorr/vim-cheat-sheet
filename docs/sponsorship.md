@@ -1,10 +1,10 @@
 # Direct sponsorship
 
-The public sponsorship page is /sponsor/. It contains an illustrative placement, not a live ad. No third-party advertising scripts are added. Cloudflare Web Analytics is installed in the shared layout using the public site beacon token supplied by the maintainer.
+The public sponsorship page is /sponsor/. It contains an illustrative placement, not a live ad. No third-party advertising scripts are added. Cloudflare Web Analytics is installed in the shared layout using the public site beacon token supplied by the maintainer. It renders only for the production hostname vim.rtorr.com, and is omitted on error pages. Set WEB_ANALYTICS_ENABLED=false to disable it. Local development and preview hosts do not emit the beacon.
 
 ## Sponsorship invitation
 
-When no valid paid campaign is configured, a compact invitation links to /sponsor/. Set SPONSOR_INVITATION_ENABLED=false to hide the invitation. Disable both the campaign and invitation for a banner-free site. Neither appears on /sponsor/ or in print.
+When no valid paid campaign is configured, a compact invitation links to /sponsor/. Set SPONSOR_INVITATION_ENABLED=false to hide the invitation. Disable both the campaign and invitation for a banner-free site. Neither appears on /sponsor/, error pages, or in print.
 
 ## Activate a campaign
 
