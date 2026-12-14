@@ -77,6 +77,7 @@ test("sponsorship page and optional banner render correctly", async t => {
   assert.match(disabled, /class="sponsorship-banner sponsorship-invitation"/);
   assert.match(disabled, /Reach developers worldwide\./);
   assert.match(disabled, /Become a sponsor/);
+  assert.ok(disabled.indexOf('class="sponsorship-banner sponsorship-invitation"') < disabled.indexOf("<h1>"));
   assert.match(await page("/lang/ar/"), /class="sponsorship-banner sponsorship-invitation"/);
   app.locals.sponsorInvitation = false;
   assert.doesNotMatch(await page("/"), /class="sponsorship-banner sponsorship-invitation"/);
@@ -86,13 +87,19 @@ test("sponsorship page and optional banner render correctly", async t => {
     const html = await page(route);
     assert.match(html, /class="sponsorship-banner sponsorship-live"/);
     assert.match(html, /rel="sponsored noopener noreferrer"/);
+    assert.ok(html.indexOf('class="sponsorship-banner sponsorship-live"') < html.indexOf("<h1>"));
     assert.doesNotMatch(html, /class="sponsorship-banner sponsorship-invitation"/);
     assert.match(html, /&lt;script&gt;example&lt;\/script&gt;/);
     assert.doesNotMatch(html, /<script>example<\/script>/);
   }
   const info = await page("/sponsor/");
   assert.match(info, /<title>Sponsor Vim Cheat Sheet<\/title>/);
-  assert.match(info, /Sponsored · Example/);
+  assert.match(info, /Previous campaign with Warp\. Not an active advertisement\./);
+  assert.match(info, /src="\/images\/svg\/warp-logo\.svg"/);
+  assert.match(info, /A new terminal focused on developer productivity/);
+  assert.doesNotMatch(info, /href="https?:\/\/(?:www\.)?warp\.dev/);
+  assert.doesNotMatch(disabled, /class="sponsorship-history"/);
+  assert.equal((await request("/images/svg/warp-logo.svg")).status, 200);
   assert.ok(info.includes('href="mailto:sponsor@rtorr.com"'));
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-live"/);
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-invitation"/);

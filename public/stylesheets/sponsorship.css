@@ -3,12 +3,13 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  margin: 12px 20px 4px;
-  padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  background: #f8f8f8;
-  color: #333;
+  margin: 0 auto;
+  max-width: 1170px;
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  border-width: 0 0 1px;
+  background: var(--surface);
+  color: var(--page-text);
   font-family: system-ui, sans-serif;
   font-size: .875rem;
   line-height: 1.45;
@@ -16,37 +17,26 @@
 }
 .sponsorship-label {
   font-size: .75rem;
-  color: #595959;
+  color: var(--muted);
 }
 .sponsorship-banner a {
-  color: #164eb6;
+  color: var(--link);
 }
 .sponsorship-page {
   max-width: 720px;
   margin: 24px auto;
   padding: 0 20px;
-  color: #222;
-  background: #fff;
+  color: inherit;
+  font-family: system-ui, sans-serif;
+  font-size: .9375rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .sponsorship-page li {
   list-style: disc;
   margin-inline-start: 20px;
+  padding: 3px 0;
   border: 0;
-}
-.sponsorship-example {
-  margin: 12px 0;
-}
-@media (prefers-color-scheme: dark) {
-  .sponsorship-banner {
-    background: #202020;
-    border-color: #444;
-    color: #eee;
-  }
-  .sponsorship-label { color: #bbb; }
-  .sponsorship-banner a { color: #a9c8ff; }
-  .sponsorship-page { color: #e6e6e6; background: #121212; }
-  .sponsorship-page h2, .sponsorship-page h3 { color: inherit; }
-  .sponsorship-page > p a { color: #a9c8ff; }
 }
 @media print {
   .sponsorship-banner { display: none; }
@@ -70,10 +60,76 @@
   display: inline-flex;
   align-items: center;
   gap: .3em;
-  min-height: 24px;
+  min-height: 32px;
   padding-block: 4px;
 }
 .sponsorship-banner a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+.sponsorship-banner a { min-width: 0; }
+.sponsorship-page p { line-height: 1.55; }
+.sponsorship-page h3 { margin-top: 24px; }
+.sponsorship-contact a {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: underline;
+  padding-block: 6px;
+}
+.sponsorship-note { font-size: .8125rem; color: var(--muted); }
+.sponsorship-page a { text-decoration: underline; }
+.sponsorship-page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sponsorship-history {
+  margin: 12px 0;
+}
+.sponsorship-preview {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sponsorship-warp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 16px;
+  background: #250343;
+  color: #c3e7fb;
+  font-size: .8125rem;
+}
+.sponsorship-warp-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.sponsorship-warp-brand span { font-size: .625rem; }
+.sponsorship-warp-brand img { display: block; }
+.sponsorship-preview-content {
+  padding: 16px;
+  background: var(--page-bg);
+  font-family: Georgia, serif;
+}
+.sponsorship-preview-title {
+  font: 500 1.75rem "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.sponsorship-preview-heading {
+  font: 500 1.125rem "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.sponsorship-preview-command {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--divider);
+  font-size: .8125rem;
+}
+.sponsorship-history figcaption { margin-top: 8px; }
+@media print {
+  .sponsorship-history { display: none; }
 }

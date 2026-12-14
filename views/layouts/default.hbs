@@ -8,7 +8,9 @@
   <title>{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet{{else}}{{__ 'page_title'}}{{/if}}</title>
   <link rel="shortcut icon" href="/images/icons/icon-48x48.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#FA4949" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
   <meta http-equiv="cache-control" content="max-age=600" />
   <meta name="description" content="{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
   <link rel="apple-touch-icon" sizes="48x48" href="/images/icons/icon-48x48.png" />
@@ -24,6 +26,7 @@
 </head>
 
 <body>
+  {{> sponsorship}}
   <div class="container">
     <div class="grid-block">
       <div class="grid-1">
@@ -35,7 +38,6 @@
       </div>
     </div>
     <div class="container">
-      {{> sponsorship}}
       <main>{{{body}}}</main>
       <div>
         <div id="footer" class="grid-block" lang="en" dir="ltr">
