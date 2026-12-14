@@ -98,7 +98,7 @@
             <bdi dir="ltr"><kbd>G</kbd></bdi> - {{__ 'cursorMovement.commands.G'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>5gg</kbd> or <kbd>5G</kbd></bdi> - {{__ 'cursorMovement.commands.fiveG'}}
+            <bdi dir="ltr"><kbd>5gg</kbd> {{__ 'words.or'}} <kbd>5G</kbd></bdi> - {{__ 'cursorMovement.commands.fiveG'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>gd</kbd></bdi> - {{__ 'cursorMovement.commands.gd'}}
@@ -213,7 +213,7 @@
             <bdi dir="ltr"><kbd>Ctrl</kbd> + <kbd>ox</kbd></bdi> - {{__ 'insertMode.commands.ctrlPlusox'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>Esc</kbd> or <kbd>Ctrl</kbd> + <kbd>c</kbd></bdi> - {{__ 'insertMode.commands.Esc'}}
+            <bdi dir="ltr"><kbd>Esc</kbd> {{__ 'words.or'}} <kbd>Ctrl</kbd> + <kbd>c</kbd></bdi> - {{__ 'insertMode.commands.Esc'}}
           </li>
         </ul>
       </div>
@@ -248,13 +248,13 @@
             <bdi dir="ltr"><kbd>cc</kbd></bdi> - {{__ 'editing.commands.cc'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>c$</kbd> or <kbd>C</kbd></bdi> - {{__ 'editing.commands.cDollar'}}
+            <bdi dir="ltr"><kbd>c$</kbd> {{__ 'words.or'}} <kbd>C</kbd></bdi> - {{__ 'editing.commands.cDollar'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>ciw</kbd></bdi> - {{__ 'editing.commands.ciw'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>cw</kbd> or <kbd>ce</kbd></bdi> - {{__ 'editing.commands.cw'}}
+            <bdi dir="ltr"><kbd>cw</kbd> {{__ 'words.or'}} <kbd>ce</kbd></bdi> - {{__ 'editing.commands.cw'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>s</kbd></bdi> - {{__ 'editing.commands.s'}}
@@ -317,7 +317,7 @@
             <bdi dir="ltr"><kbd>it</kbd></bdi> - {{__ 'markingText.commands.it'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>Esc</kbd> or <kbd>Ctrl</kbd> + <kbd>c</kbd></bdi> - {{__ 'markingText.commands.Esc'}}
+            <bdi dir="ltr"><kbd>Esc</kbd> {{__ 'words.or'}} <kbd>Ctrl</kbd> + <kbd>c</kbd></bdi> - {{__ 'markingText.commands.Esc'}}
           </li>
         </ul>
         <div class="well">
@@ -471,7 +471,7 @@
             <bdi dir="ltr"><kbd>yaw</kbd></bdi> - {{__ 'cutAndPaste.commands.yaw'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>y$</kbd> or <kbd>Y</kbd></bdi> - {{__ 'cutAndPaste.commands.yDollar'}}
+            <bdi dir="ltr"><kbd>y$</kbd> {{__ 'words.or'}} <kbd>Y</kbd></bdi> - {{__ 'cutAndPaste.commands.yDollar'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>p</kbd></bdi> - {{__ 'cutAndPaste.commands.p'}}
@@ -506,7 +506,7 @@
         </ul>
         <div class="well">
           <strong>{{__ 'words.tip'}}</strong> {{__ 'cutAndPaste.tip1.title'}} <br>
-          e.g. <br>
+          {{__ 'words.eg'}} <br>
           <p>
             <bdi dir="ltr"><kbd>:.,$d</kbd></bdi> - {{__ 'cutAndPaste.tip1.commands.dotCommaDollarD'}} <br>
             <bdi dir="ltr"><kbd>:.,1d</kbd></bdi> - {{__ 'cutAndPaste.tip1.commands.dotCommaOneD'}} <br>
@@ -515,13 +515,13 @@
         </div>
         <ul>
           <li>
-            <bdi dir="ltr"><kbd>:g/{pattern}/d</kbd></bdi> - {{__ 'cutAndPaste.commands.gPatternD'}}
+            <bdi dir="ltr"><kbd>:g/&#123;{{__ 'words.pattern'}}&#125;/d</kbd></bdi> - {{__ 'cutAndPaste.commands.gPatternD'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>:g!/{pattern}/d</kbd></bdi> - {{__ 'cutAndPaste.commands.gNotPatternD'}}
+            <bdi dir="ltr"><kbd>:g!/&#123;{{__ 'words.pattern'}}&#125;/d</kbd></bdi> - {{__ 'cutAndPaste.commands.gNotPatternD'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>d$</kbd> or <kbd>D</kbd></bdi> - {{__ 'cutAndPaste.commands.dDollar'}}
+            <bdi dir="ltr"><kbd>d$</kbd> {{__ 'words.or'}} <kbd>D</kbd></bdi> - {{__ 'cutAndPaste.commands.dDollar'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>x</kbd></bdi> - {{__ 'cutAndPaste.commands.x'}}
@@ -572,13 +572,13 @@
             <bdi dir="ltr"><kbd>:w !sudo tee %</kbd></bdi> - {{__ 'exiting.commands.colonwsudo'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>:wq</kbd> or <kbd>:x</kbd> or <kbd>ZZ</kbd></bdi> - {{__ 'exiting.commands.colonwq'}}
+            <bdi dir="ltr"><kbd>:wq</kbd> {{__ 'words.or'}} <kbd>:x</kbd> {{__ 'words.or'}} <kbd>ZZ</kbd></bdi> - {{__ 'exiting.commands.colonwq'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>:q</kbd></bdi> - {{__ 'exiting.commands.colonq'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>:q!</kbd> or <kbd>ZQ</kbd></bdi> - {{__ 'exiting.commands.colonqbang'}}
+            <bdi dir="ltr"><kbd>:q!</kbd> {{__ 'words.or'}} <kbd>ZQ</kbd></bdi> - {{__ 'exiting.commands.colonqbang'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>:wqa</kbd></bdi> - {{__ 'exiting.commands.colonwqa'}}
@@ -587,13 +587,13 @@
         <h2>{{__ 'searchAndReplace.title'}}</h2>
         <ul>
           <li>
-            <bdi dir="ltr"><kbd>/pattern</kbd></bdi> - {{__ 'searchAndReplace.commands.forwardSlashPattern'}}
+            <bdi dir="ltr"><kbd>/{{__ 'words.pattern'}}</kbd></bdi> - {{__ 'searchAndReplace.commands.forwardSlashPattern'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>?pattern</kbd></bdi> - {{__ 'searchAndReplace.commands.questionMarkPattern'}}
+            <bdi dir="ltr"><kbd>?{{__ 'words.pattern'}}</kbd></bdi> - {{__ 'searchAndReplace.commands.questionMarkPattern'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>\vpattern</kbd></bdi> - {{__ 'searchAndReplace.commands.backslashVpattern'}}
+            <bdi dir="ltr"><kbd>\v{{__ 'words.pattern'}}</kbd></bdi> - {{__ 'searchAndReplace.commands.backslashVpattern'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>n</kbd></bdi> - {{__ 'searchAndReplace.commands.n'}}
@@ -616,12 +616,12 @@
         <h2>{{__ 'searchMultipleFiles.title'}}</h2>
         <ul>
           <li>
-            <bdi dir="ltr"><kbd>:vim[grep] /pattern/ {`{file}`}</kbd></bdi> -
+            <bdi dir="ltr"><kbd>:vim[grep] /{{__ 'words.pattern'}}/ {{__ 'words.file'}}</kbd></bdi> -
             {{__ 'searchMultipleFiles.commands.colonvimgrep'}}
           </li>
         </ul>
         <div class="well">
-          e.g.
+          {{__ 'words.eg'}}
           <bdi dir="ltr"><kbd>:vim[grep] /foo/ **/*</kbd></bdi>
         </div>
         <ul>
@@ -641,17 +641,17 @@
         <h2>{{__ 'tabs.title'}}</h2>
         <ul>
           <li>
-            <bdi dir="ltr"><kbd>:tabnew</kbd> or <kbd>:tabnew {page.words.file}</kbd></bdi> -
+            <bdi dir="ltr"><kbd>:tabnew</kbd> {{__ 'words.or'}} <kbd>:tabnew {{__ 'words.file'}}</kbd></bdi> -
             {{__ 'tabs.commands.colonTabNew'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>Ctrl</kbd> + <kbd>wT</kbd></bdi> - {{__ 'tabs.commands.ctrlPluswT'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>gt</kbd> or <kbd>:tabn[ext]</kbd></bdi> - {{__ 'tabs.commands.gt'}}
+            <bdi dir="ltr"><kbd>gt</kbd> {{__ 'words.or'}} <kbd>:tabn[ext]</kbd></bdi> - {{__ 'tabs.commands.gt'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>gT</kbd> or <kbd>:tabp[revious]</kbd></bdi> - {{__ 'tabs.commands.gT'}}
+            <bdi dir="ltr"><kbd>gT</kbd> {{__ 'words.or'}} <kbd>:tabp[revious]</kbd></bdi> - {{__ 'tabs.commands.gT'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>#gt</kbd></bdi> - {{__ 'tabs.commands.hashgt'}}
@@ -693,10 +693,10 @@
             <bdi dir="ltr"><kbd>:b[uffer]#</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colonbnumber'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>:b[uffer] file</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colonbfile'}}
+            <bdi dir="ltr"><kbd>:b[uffer] {{__ 'words.file'}}</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colonbfile'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>:ls</kbd> or <kbd>:buffers</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colonls'}}
+            <bdi dir="ltr"><kbd>:ls</kbd> {{__ 'words.or'}} <kbd>:buffers</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colonls'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>:sp[lit] {{__ 'words.file'}}</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colonsp'}}
@@ -791,10 +791,10 @@
             <bdi dir="ltr"><kbd>[c</kbd></bdi> - {{__ 'diff.commands.openSquarec'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>do</kbd> or <kbd>:diffg[et]</kbd></bdi> - {{__ 'diff.commands.do'}}
+            <bdi dir="ltr"><kbd>do</kbd> {{__ 'words.or'}} <kbd>:diffg[et]</kbd></bdi> - {{__ 'diff.commands.do'}}
           </li>
           <li>
-            <bdi dir="ltr"><kbd>dp</kbd> or <kbd>:diffpu[t]</kbd></bdi> - {{__ 'diff.commands.dp'}}
+            <bdi dir="ltr"><kbd>dp</kbd> {{__ 'words.or'}} <kbd>:diffpu[t]</kbd></bdi> - {{__ 'diff.commands.dp'}}
           </li>
           <li>
             <bdi dir="ltr"><kbd>:diffthis</kbd></bdi> - {{__ 'diff.commands.colonDiffthis'}}
