@@ -1,3 +1,4 @@
+{{#unless sponsorshipPage}}
 {{#if sponsor}}
 <aside class="sponsorship-banner sponsorship-live" lang="en" dir="ltr" aria-label="Paid sponsorship">
   <span class="sponsorship-label">Sponsored</span>
@@ -5,4 +6,15 @@
     <strong>{{sponsor.name}}</strong> — {{sponsor.message}}
   </a>
 </aside>
+{{else}}
+{{#if sponsorInvitation}}
+<aside class="sponsorship-banner sponsorship-invitation" lang="en" dir="ltr" aria-label="Sponsorship opportunity">
+  <div class="sponsorship-invitation-copy">
+    <strong>Reach developers worldwide.</strong>
+    <span class="sponsorship-label">Exclusive sponsorship available.</span>
+  </div>
+  <a class="sponsorship-invitation-link" href="/sponsor/">Become a sponsor <span aria-hidden="true">→</span></a>
+</aside>
 {{/if}}
+{{/if}}
+{{/unless}}
