@@ -24,8 +24,10 @@
 }
 .sponsorship-page {
   max-width: 720px;
-  margin: 24px auto;
-  padding: 0 20px;
+  clear: both;
+  display: flow-root;
+  margin: 0 auto 24px;
+  padding: 24px 20px 0;
   color: inherit;
   font-family: system-ui, sans-serif;
   font-size: .9375rem;
@@ -35,7 +37,7 @@
 .sponsorship-page li {
   list-style: disc;
   margin-inline-start: 20px;
-  padding: 3px 0;
+  padding: 0;
   border: 0;
 }
 @media print {
@@ -69,13 +71,20 @@
 }
 
 .sponsorship-banner a { min-width: 0; }
+.sponsorship-page > :is(h2, h3, p, ul, figure) {
+  margin: 0;
+}
+.sponsorship-page > :is(h2, h3, p, ul, figure) + :is(h2, h3, p, ul, figure) { margin-block-start: 12px; }
+.sponsorship-page > :is(h2, h3, p, ul, figure) + h3 { margin-block-start: 24px; }
 .sponsorship-page p { line-height: 1.55; }
-.sponsorship-page h3 { margin-top: 24px; }
+.sponsorship-page li + li { margin-block-start: 8px; }
 .sponsorship-contact a {
   display: inline-block;
   font-weight: 600;
   text-decoration: underline;
-  padding-block: 6px;
+  padding-block: 0;
+  line-height: 1.6;
+  min-height: 24px;
 }
 .sponsorship-note { font-size: .8125rem; color: var(--muted); }
 .sponsorship-page a { text-decoration: underline; }
@@ -84,9 +93,6 @@
   outline-offset: 3px;
 }
 
-.sponsorship-history {
-  margin: 12px 0;
-}
 .sponsorship-preview {
   border: 1px solid var(--border);
   border-radius: 4px;
