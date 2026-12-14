@@ -9,6 +9,7 @@ const indexRouter = require("./routes/index");
 const langRouter = require("./routes/lang");
 const { directory, locales, metaData } = require("./locales");
 const packageJson = require("./package.json");
+const { sponsorConfig } = require("./lib/sponsorship");
 
 const app = express();
 
@@ -33,6 +34,7 @@ hbs.registerHelper("splitFirst", function (title) {
 });
 
 app.set("packageVersion", packageJson.version);
+app.locals.sponsor = sponsorConfig();
 app.set("languagesMetaData", metaData);
 
 app.engine(
