@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { once } = require("node:events");
+const http = require("node:http");
 const { sponsorConfig } = require("../lib/sponsorship");
 
 const env = {
@@ -32,8 +33,22 @@ test("sponsorship page and optional banner render correctly", async t => {
   }));
   await once(server, "listening");
   const base = "http://127.0.0.1:" + server.address().port;
+  // Node fetch may normalize Host; use raw HTTP to exercise Express hostname handling.
+  function request(path, production = true) {
+    return new Promise((resolve, reject) => {
+      const req = http.get(base + path, { headers: production ? { Host: "vim.rtorr.com" } : {} }, res => {
+        res.setEncoding("utf8");
+        let body = "";
+        res.on("data", chunk => { body += chunk; });
+        res.on("error", reject);
+        res.on("end", () => resolve({ status: res.statusCode, text: async () => body }));
+      });
+      req.on("error", reject);
+      req.setTimeout(5000, () => req.destroy(new Error("HTTP test timeout")));
+    });
+  }
   async function page(path, production = true) {
-    const response = await fetch(base + path, { headers: production ? { Host: "vim.rtorr.com" } : {} });
+    const response = await request(path, production);
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.equal((html.match(/https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, production && process.env.WEB_ANALYTICS_ENABLED !== "false" ? 1 : 0);
@@ -52,7 +67,7 @@ test("sponsorship page and optional banner render correctly", async t => {
     if (oldAnalytics === undefined) delete process.env.WEB_ANALYTICS_ENABLED;
     else process.env.WEB_ANALYTICS_ENABLED = oldAnalytics;
   }
-  const missing = await fetch(base + "/nonexistent-sponsorship-test", { headers: { Host: "vim.rtorr.com" } });
+  const missing = await request("/nonexistent-sponsorship-test");
   assert.equal(missing.status, 404);
   const errorPage = await missing.text();
   assert.doesNotMatch(errorPage, /class="sponsorship-banner sponsorship-(invitation|live)"/);
