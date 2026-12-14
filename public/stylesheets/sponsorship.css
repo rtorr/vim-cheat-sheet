@@ -3,10 +3,11 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  margin: 16px 20px 12px;
-  padding: 8px 12px;
+  margin: 0 auto;
+  max-width: 1170px;
+  padding: 8px 20px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-width: 0 0 1px;
   background: var(--surface);
   color: var(--page-text);
   font-family: system-ui, sans-serif;
@@ -35,6 +36,9 @@
 }
 .sponsorship-example {
   margin: 12px 0;
+  padding: 8px 12px;
+  border-width: 1px;
+  border-radius: 4px;
 }
 @media print {
   .sponsorship-banner { display: none; }
