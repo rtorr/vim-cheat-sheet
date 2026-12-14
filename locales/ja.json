@@ -348,6 +348,7 @@
     "tip2": "ファイルの差分を見るには、ターミナルで <kbd>vimdiff</kbd> を直接実行することで Vim を差分モードで起動できます。これは <kbd>git difftool</kbd> としても設定できます。"
   },
   "words": {
+    "tip": "ヒント",
     "keyword": "keyword",
     "file": "file",
     "movement": "movement"

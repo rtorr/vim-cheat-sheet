@@ -1,0 +1,34 @@
+name: Responsive visual verification
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Optional deployed URL; blank tests the checked-out application"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/visual-tools" --no-save --package-lock=false playwright@1.56.1
+      - run: "$RUNNER_TEMP/visual-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - run: NODE_PATH="$RUNNER_TEMP/visual-tools/node_modules" node scripts/verify-responsive.cjs
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-screenshots
+          path: visual-evidence/

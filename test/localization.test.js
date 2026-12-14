@@ -53,6 +53,16 @@ test("Arabic and English render localized tips and correct directions", async (t
   assert.ok(ar.includes("أو"));
   assert.ok(!ar.includes("{page.words.file}"));
 
+  // Regression checks for the untranslated text seen on production.
+  assert.ok(ar.includes('شغّل <kbd dir="ltr">vimtutor</kbd> في الطرفية لتعلّم أوامر Vim الأساسية.'));
+  assert.doesNotMatch(ar, /Run <kbd>vimtutor<\/kbd> in a terminal/);
+
+  const ja = await page("/lang/ja/");
+  assert.match(ja, /<html lang="ja" dir="ltr">/);
+  assert.match(ja, /<strong>ヒント<\/strong>/);
+  assert.doesNotMatch(ja, /<strong>Tip<\/strong>/);
+  assert.match(ja, /<kbd>vimtutor<\/kbd>/);
+
   const en = await page("/");
   assert.match(en, /<html lang="en" dir="ltr">/);
   assert.match(en, /<strong>Tip<\/strong>/);
