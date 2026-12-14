@@ -26,6 +26,7 @@
   margin: 24px auto;
   padding: 0 20px;
   color: #222;
+  background: #fff;
 }
 .sponsorship-page li {
   list-style: disc;
@@ -43,13 +44,15 @@
   }
   .sponsorship-label { color: #bbb; }
   .sponsorship-banner a { color: #a9c8ff; }
-  /* Existing shared container is white in dark mode. Keep this page legible. */
-  .sponsorship-page { color: #222; }
+  .sponsorship-page { color: #e6e6e6; background: #121212; }
   .sponsorship-page h2, .sponsorship-page h3 { color: inherit; }
-  .sponsorship-page > p a { color: #164eb6; }
+  .sponsorship-page > p a { color: #a9c8ff; }
 }
 @media print {
   .sponsorship-banner { display: none; }
+  .sponsorship-page { color: #000; background: #fff; }
+  .sponsorship-page h2, .sponsorship-page h3 { color: #000; }
+  .sponsorship-page > p a { color: #000; }
 }
 
 .sponsorship-invitation {
@@ -64,6 +67,10 @@
 }
 .sponsorship-invitation-link {
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 24px;
   padding-block: 4px;
 }
 .sponsorship-banner a:focus-visible {
