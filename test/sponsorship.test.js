@@ -35,7 +35,10 @@ test("sponsorship page and optional banner render correctly", async t => {
   async function page(path) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200);
-    return response.text();
+    const html = await response.text();
+    assert.equal((html.match(/https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, 1);
+    assert.ok(html.includes('data-cf-beacon=\'{"token": "68816a6962844eb982f64d15bd49579d"}\''));
+    return html;
   }
   const disabled = await page("/");
   assert.doesNotMatch(disabled, /class="sponsorship-banner sponsorship-live"/);
@@ -59,6 +62,7 @@ test("sponsorship page and optional banner render correctly", async t => {
   const info = await page("/sponsor/");
   assert.match(info, /<title>Sponsor Vim Cheat Sheet<\/title>/);
   assert.match(info, /Sponsored · Example/);
+  assert.ok(info.includes('href="mailto:sponsor@rtorr.com"'));
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-live"/);
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-invitation"/);
   app.locals.sponsor = null;
