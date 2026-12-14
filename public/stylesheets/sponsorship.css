@@ -27,18 +27,21 @@
   margin: 24px auto;
   padding: 0 20px;
   color: inherit;
+  font-family: system-ui, sans-serif;
+  font-size: .9375rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .sponsorship-page li {
   list-style: disc;
   margin-inline-start: 20px;
+  padding: 3px 0;
   border: 0;
 }
 .sponsorship-example {
   margin: 12px 0;
-  padding: 8px 12px;
+  padding: 8px 20px;
   border-width: 1px;
-  border-radius: 4px;
 }
 @media print {
   .sponsorship-banner { display: none; }
@@ -72,3 +75,17 @@
 
 .sponsorship-banner a { min-width: 0; }
 .sponsorship-page p { line-height: 1.55; }
+.sponsorship-page h3 { margin-top: 24px; }
+.sponsorship-contact a {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: underline;
+  padding-block: 6px;
+}
+.sponsorship-example-creative { color: var(--link); }
+.sponsorship-note { font-size: .8125rem; color: var(--muted); }
+.sponsorship-page a { text-decoration: underline; }
+.sponsorship-page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
