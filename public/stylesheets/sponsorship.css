@@ -38,11 +38,6 @@
   padding: 3px 0;
   border: 0;
 }
-.sponsorship-example {
-  margin: 12px 0;
-  padding: 8px 20px;
-  border-width: 1px;
-}
 @media print {
   .sponsorship-banner { display: none; }
   .sponsorship-page { color: #000; background: #fff; }
@@ -82,10 +77,59 @@
   text-decoration: underline;
   padding-block: 6px;
 }
-.sponsorship-example-creative { color: var(--link); }
 .sponsorship-note { font-size: .8125rem; color: var(--muted); }
 .sponsorship-page a { text-decoration: underline; }
 .sponsorship-page a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+.sponsorship-history {
+  margin: 12px 0;
+}
+.sponsorship-preview {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sponsorship-warp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 16px;
+  background: #250343;
+  color: #c3e7fb;
+  font-size: .8125rem;
+}
+.sponsorship-warp-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.sponsorship-warp-brand span { font-size: .625rem; }
+.sponsorship-warp-brand img { display: block; }
+.sponsorship-preview-content {
+  padding: 16px;
+  background: var(--page-bg);
+  font-family: Georgia, serif;
+}
+.sponsorship-preview-title {
+  font: 500 1.75rem "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.sponsorship-preview-heading {
+  font: 500 1.125rem "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.sponsorship-preview-command {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--divider);
+  font-size: .8125rem;
+}
+.sponsorship-history figcaption { margin-top: 8px; }
+@media print {
+  .sponsorship-history { display: none; }
 }
