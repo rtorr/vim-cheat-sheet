@@ -36,6 +36,23 @@ test("Arabic and English render localized tips and correct directions", async (t
   assert.match(ar, /<bdi dir="ltr"><kbd>Ctrl<\/kbd> \+ <kbd>e<\/kbd><\/bdi>/);
   assert.doesNotMatch(ar, /&lt;kbd/);
 
+  for (const [locale, lang, label] of [
+    ["sv", "sv", "Tips"],
+    ["si_lk", "si", "ඉඟිය"],
+    ["ka_ge", "ka-GE", "რჩევა"],
+    ["mn", "mn", "Зөвлөгөө"],
+  ]) {
+    const html = await page("/lang/" + locale + "/");
+    assert.ok(html.includes('<html lang="' + lang + '" dir="ltr">'), locale);
+    assert.ok(html.includes("<strong>" + label + "</strong>"), locale);
+    assert.ok(html.includes("<kbd>4j</kbd>"), locale);
+    assert.ok(html.includes("<kbd>4G</kbd>"), locale);
+    assert.doesNotMatch(html, /<\/\s+kbd>|&lt;kbd/);
+  }
+  assert.ok(ar.includes("<title>ورقة مرجعية لأوامر Vim</title>"));
+  assert.ok(ar.includes("أو"));
+  assert.ok(!ar.includes("{page.words.file}"));
+
   const en = await page("/");
   assert.match(en, /<html lang="en" dir="ltr">/);
   assert.match(en, /<strong>Tip<\/strong>/);
