@@ -94,7 +94,12 @@ test("sponsorship page and optional banner render correctly", async t => {
   }
   const info = await page("/sponsor/");
   assert.match(info, /<title>Sponsor Vim Cheat Sheet<\/title>/);
-  assert.match(info, /Sponsored · Example/);
+  assert.match(info, /Previous campaign with Warp\. Not an active advertisement\./);
+  assert.match(info, /src="\/images\/svg\/warp-logo\.svg"/);
+  assert.match(info, /A new terminal focused on developer productivity/);
+  assert.doesNotMatch(info, /href="https?:\/\/(?:www\.)?warp\.dev/);
+  assert.doesNotMatch(disabled, /class="sponsorship-history"/);
+  assert.equal((await request("/images/svg/warp-logo.svg")).status, 200);
   assert.ok(info.includes('href="mailto:sponsor@rtorr.com"'));
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-live"/);
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-invitation"/);
