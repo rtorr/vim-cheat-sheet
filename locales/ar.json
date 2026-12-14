@@ -351,12 +351,16 @@
     "tip": "نصيحة",
     "keyword": "keyword",
     "file": "file",
-    "movement": "movement"
+    "movement": "movement",
+    "or": "أو",
+    "pattern": "نمط",
+    "eg": "مثلًا"
   },
   "languages": {
     "title": "اللغات"
   },
   "footer": "راجع المصدر علي",
   "layout": "الصفحة",
-  "permalink": "/lang/ar/"
+  "permalink": "/lang/ar/",
+  "page_title": "ورقة مرجعية لأوامر Vim"
 }
