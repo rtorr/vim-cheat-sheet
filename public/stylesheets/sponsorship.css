@@ -3,12 +3,12 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 12px;
-  margin: 12px 20px 4px;
+  margin: 16px 20px 12px;
   padding: 8px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background: #f8f8f8;
-  color: #333;
+  background: var(--surface);
+  color: var(--page-text);
   font-family: system-ui, sans-serif;
   font-size: .875rem;
   line-height: 1.45;
@@ -16,17 +16,17 @@
 }
 .sponsorship-label {
   font-size: .75rem;
-  color: #595959;
+  color: var(--muted);
 }
 .sponsorship-banner a {
-  color: #164eb6;
+  color: var(--link);
 }
 .sponsorship-page {
   max-width: 720px;
   margin: 24px auto;
   padding: 0 20px;
-  color: #222;
-  background: #fff;
+  color: inherit;
+  overflow-wrap: anywhere;
 }
 .sponsorship-page li {
   list-style: disc;
@@ -35,18 +35,6 @@
 }
 .sponsorship-example {
   margin: 12px 0;
-}
-@media (prefers-color-scheme: dark) {
-  .sponsorship-banner {
-    background: #202020;
-    border-color: #444;
-    color: #eee;
-  }
-  .sponsorship-label { color: #bbb; }
-  .sponsorship-banner a { color: #a9c8ff; }
-  .sponsorship-page { color: #e6e6e6; background: #121212; }
-  .sponsorship-page h2, .sponsorship-page h3 { color: inherit; }
-  .sponsorship-page > p a { color: #a9c8ff; }
 }
 @media print {
   .sponsorship-banner { display: none; }
@@ -70,10 +58,13 @@
   display: inline-flex;
   align-items: center;
   gap: .3em;
-  min-height: 24px;
+  min-height: 32px;
   padding-block: 4px;
 }
 .sponsorship-banner a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.sponsorship-banner a { min-width: 0; }
+.sponsorship-page p { line-height: 1.55; }
