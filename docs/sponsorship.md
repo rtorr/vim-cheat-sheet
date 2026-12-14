@@ -2,6 +2,10 @@
 
 The public sponsorship page is /sponsor/. It contains an illustrative placement, not a live ad. No third-party ad scripts or analytics are added.
 
+## Sponsorship invitation
+
+When no valid paid campaign is configured, a compact invitation links to /sponsor/. Set SPONSOR_INVITATION_ENABLED=false to hide the invitation. Disable both the campaign and invitation for a banner-free site. Neither appears on /sponsor/ or in print.
+
 ## Activate a campaign
 
 Set these environment variables on the web service only after a sponsorship agreement is signed:
@@ -11,7 +15,7 @@ Set these environment variables on the web service only after a sponsorship agre
 - SPONSOR_MESSAGE (up to 140 characters)
 - SPONSOR_URL (HTTPS destination, optionally with campaign parameters)
 
-Redeploy/restart to pick up changes. To disable, set SPONSOR_ENABLED=false. Missing or invalid settings fail closed. The banner is hidden when printing and omitted on the sponsorship page.
+Redeploy/restart to pick up changes. To disable the paid placement, set SPONSOR_ENABLED=false. Missing or invalid settings never render a paid placement. The banner is hidden when printing and omitted on the sponsorship page.
 
 ## Sales process
 
