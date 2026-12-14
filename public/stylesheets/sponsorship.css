@@ -1,0 +1,53 @@
+.sponsorship-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 12px 20px 4px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #f8f8f8;
+  color: #333;
+  font-family: system-ui, sans-serif;
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.sponsorship-label {
+  font-size: .75rem;
+  color: #595959;
+}
+.sponsorship-banner a {
+  color: #164eb6;
+}
+.sponsorship-page {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 20px;
+  color: #222;
+}
+.sponsorship-page li {
+  list-style: disc;
+  margin-inline-start: 20px;
+  border: 0;
+}
+.sponsorship-example {
+  margin: 12px 0;
+}
+@media (prefers-color-scheme: dark) {
+  .sponsorship-banner {
+    background: #202020;
+    border-color: #444;
+    color: #eee;
+  }
+  .sponsorship-label { color: #bbb; }
+  .sponsorship-banner a { color: #a9c8ff; }
+  /* Existing shared container is white in dark mode. Keep this page legible. */
+  .sponsorship-page { color: #222; }
+  .sponsorship-page h2, .sponsorship-page h3 { color: inherit; }
+  .sponsorship-page > p a { color: #164eb6; }
+}
+@media print {
+  .sponsorship-banner { display: none; }
+}
