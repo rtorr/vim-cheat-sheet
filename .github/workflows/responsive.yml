@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   responsive:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,9 +22,9 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium webkit
-      - run: node scripts/verify-responsive.cjs
+      - run: npm install --prefix "$RUNNER_TEMP/visual-tools" --no-save --package-lock=false playwright@1.56.1
+      - run: "$RUNNER_TEMP/visual-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - run: NODE_PATH="$RUNNER_TEMP/visual-tools/node_modules" node scripts/verify-responsive.cjs
         env:
           BASE_URL: ${{ inputs.base_url }}
       - uses: actions/upload-artifact@v4
