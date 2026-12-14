@@ -9,4 +9,14 @@ router.get('/', function(req, res) {
   });
 });
 
+router.get('/sponsor/', function(req, res) {
+  res.render('sponsor', {
+    locale: 'en_us',
+    languagesMetaData: req.app.get('languagesMetaData'),
+    version: req.app.get('packageVersion'),
+    sponsor: null,
+    sponsorshipPage: true
+  });
+});
+
 module.exports = router;
