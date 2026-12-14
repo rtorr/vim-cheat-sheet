@@ -51,3 +51,22 @@
 @media print {
   .sponsorship-banner { display: none; }
 }
+
+.sponsorship-invitation {
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.sponsorship-invitation-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sponsorship-invitation-link {
+  font-weight: 600;
+  padding-block: 4px;
+}
+.sponsorship-banner a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
