@@ -50,7 +50,7 @@
       "CtrlPlusd": "تحرك نصف شاشه للامام",
       "percent": "تحريك للخانة المطابقة (الأزواج الافتراضية المدعومة: '()', '{}', '[]' - استخدم :h matchpairs لمزيد من المعلومات) "
     },
-    "tip": "ضع رقمًا قبل أمر تحريك المؤشر لتكراره. مثلًا، ينقل الأمر <kbd dir=\"ltr\">4j</kbd> المؤشر أربعة أسطر إلى الأسفل."
+    "tip": "يمكنك وضع عدد قبل كثير من أوامر تحريك المؤشر لتكرار الحركة. مثلًا، ينقل الأمر <kbd dir=\"ltr\">4j</kbd> المؤشر أربعة أسطر إلى الأسفل، بينما ينتقل الأمر <kbd dir=\"ltr\">4G</kbd> إلى السطر الرابع."
   },
   "insertMode": {
     "title": "وضع الإدراج (الإضافه) - إضافة الكلام",
@@ -348,6 +348,7 @@
     "tip2": "To view the differences of files, one can directly start Vim in diff mode by running <kbd>vimdiff</kbd> in a terminal. One can even set this as <kbd>git difftool</kbd>."
   },
   "words": {
+    "tip": "نصيحة",
     "keyword": "keyword",
     "file": "file",
     "movement": "movement"

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{__ 'lang_tag'}}">
+<html lang="{{__ 'lang_tag'}}" dir="{{textDirection (__ 'lang_tag')}}">
 
 <head>
   <meta charSet="utf-8" />
@@ -26,7 +26,7 @@
   <div class="container">
     <div class="grid-block">
       <div class="grid-1">
-        <h1>
+        <h1 lang="en" dir="ltr">
           <a class="site-title" href="/">
             Vim Cheat Sheet
           </a>
@@ -36,7 +36,7 @@
     <div class="container">
       <main>{{{body}}}</main>
       <div>
-        <div id="footer" class="grid-block">
+        <div id="footer" class="grid-block" lang="en" dir="ltr">
           <div class="box">
             <div class="box-header">
               <h2>Additional Resources</h2>
@@ -112,7 +112,7 @@
           </div>
         </div>
 
-        <div class="grid-block link-to-repo">
+        <div class="grid-block link-to-repo" lang="en" dir="ltr">
           <p>
             Checkout the source on
             <a href="https://github.com/rtorr/vim-cheat-sheet" target="_blank" rel="noopener noreferrer">

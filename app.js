@@ -19,6 +19,10 @@ i18n.configure({
   directory,
 });
 
+hbs.registerHelper("textDirection", function (lang) {
+  return /^(ar|fa|he|ur)(?:[-_]|$)/i.test(lang) ? "rtl" : "ltr";
+});
+
 hbs.registerHelper("log", function (something) {
   console.log(something);
   return "" + something;
