@@ -195,7 +195,7 @@
       "K": "إفتح كتيب التعليمات للكلمه تحت المؤشر",
       "colonTerminal": "إفتح نافذ طرفيه"
     },
-    "tip1": "Run <kbd>vimtutor</kbd> in a terminal to learn the first Vim commands."
+    "tip1": "شغّل <kbd dir=\"ltr\">vimtutor</kbd> في الطرفية لتعلّم أوامر Vim الأساسية."
   },
   "cutAndPaste": {
     "title": "النسخ والصق",
