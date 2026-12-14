@@ -32,15 +32,31 @@ test("sponsorship page and optional banner render correctly", async t => {
   }));
   await once(server, "listening");
   const base = "http://127.0.0.1:" + server.address().port;
-  async function page(path) {
-    const response = await fetch(base + path);
+  async function page(path, production = true) {
+    const response = await fetch(base + path, { headers: production ? { Host: "vim.rtorr.com" } : {} });
     assert.equal(response.status, 200);
     const html = await response.text();
-    assert.equal((html.match(/https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, 1);
-    assert.ok(html.includes('data-cf-beacon=\'{"token": "68816a6962844eb982f64d15bd49579d"}\''));
+    assert.equal((html.match(/https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, production && process.env.WEB_ANALYTICS_ENABLED !== "false" ? 1 : 0);
+    if (production && process.env.WEB_ANALYTICS_ENABLED !== "false") {
+      assert.match(html, /data-cf-beacon=/);
+    }
     return html;
   }
   const disabled = await page("/");
+  await page("/", false);
+  const oldAnalytics = process.env.WEB_ANALYTICS_ENABLED;
+  try {
+    process.env.WEB_ANALYTICS_ENABLED = "false";
+    await page("/");
+  } finally {
+    if (oldAnalytics === undefined) delete process.env.WEB_ANALYTICS_ENABLED;
+    else process.env.WEB_ANALYTICS_ENABLED = oldAnalytics;
+  }
+  const missing = await fetch(base + "/nonexistent-sponsorship-test", { headers: { Host: "vim.rtorr.com" } });
+  assert.equal(missing.status, 404);
+  const errorPage = await missing.text();
+  assert.doesNotMatch(errorPage, /class="sponsorship-banner sponsorship-(invitation|live)"/);
+  assert.doesNotMatch(errorPage, /static\.cloudflareinsights\.com/);
   assert.doesNotMatch(disabled, /class="sponsorship-banner sponsorship-live"/);
   assert.match(disabled, /href="\/sponsor\/"/);
   assert.match(disabled, /class="sponsorship-banner sponsorship-invitation"/);
