@@ -2,7 +2,7 @@
   <div class="commands-container">
     <div class="grid-block">
       <div class="grid-lg-1-3">
-        <h2>{{__ 'global.title'}}</h2>
+        <h2 id="global">{{__ 'global.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:h[elp] {{__ 'words.keyword'}}</kbd></bdi> - {{{__ 'global.commands.helpForKeyword'}}}
@@ -23,7 +23,7 @@
         <div class="well">
           <strong>{{__ 'words.tip'}}</strong> {{{__ 'global.tip1'}}}
         </div>
-        <h2>{{__ 'cursorMovement.title'}}</h2>
+        <h2 id="cursor-movement">{{__ 'cursorMovement.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>h</kbd></bdi> - {{__ 'cursorMovement.commands.h'}}
@@ -162,7 +162,7 @@
           <strong>{{__ 'words.tip'}}</strong>
           {{{__ 'cursorMovement.tip'}}}
         </div>
-        <h2>{{__ 'insertMode.title'}}</h2>
+        <h2 id="insert-mode">{{__ 'insertMode.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>i</kbd></bdi> - {{__ 'insertMode.commands.i'}}
@@ -218,7 +218,7 @@
         </ul>
       </div>
       <div class="grid-lg-1-3">
-        <h2>{{__ 'editing.title'}}</h2>
+        <h2 id="editing">{{__ 'editing.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>r</kbd></bdi> - {{__ 'editing.commands.r'}}
@@ -278,7 +278,7 @@
             <bdi dir="ltr"><kbd>.</kbd></bdi> - {{__ 'editing.commands.dot'}}
           </li>
         </ul>
-        <h2>{{__ 'markingText.title'}}</h2>
+        <h2 id="marking-text">{{__ 'markingText.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>v</kbd></bdi> - {{__ 'markingText.commands.v'}}
@@ -323,7 +323,7 @@
         <div class="well">
           <strong>{{__ 'words.tip'}}</strong> {{{__ 'markingText.tip1'}}}
         </div>
-        <h2>{{__ 'visualCommands.title'}}</h2>
+        <h2 id="visual-commands">{{__ 'visualCommands.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>&#62;</kbd></bdi> - {{__ 'visualCommands.commands.greaterThan'}}
@@ -347,7 +347,7 @@
             <bdi dir="ltr"><kbd>U</kbd></bdi> - {{__ 'visualCommands.commands.U'}}
           </li>
         </ul>
-        <h2>{{__ 'registers.title'}}</h2>
+        <h2 id="registers">{{__ 'registers.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:reg[isters]</kbd></bdi> - {{__ 'registers.commands.show'}}
@@ -385,7 +385,7 @@
             &emsp;<bdi dir="ltr"><kbd>_</kbd></bdi> - {{{__ 'registers.tip2.underscore'}}}<br/>
           </p>
         </div>
-        <h2>{{__ 'marks.title'}}</h2>
+        <h2 id="marks">{{__ 'marks.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:marks</kbd></bdi> - {{__ 'marks.commands.list'}}
@@ -438,7 +438,7 @@
         </div>
       </div>
       <div class="grid-lg-1-3">
-        <h2>{{__ 'macros.title'}}</h2>
+        <h2 id="macros">{{__ 'macros.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>qa</kbd></bdi> - {{__ 'macros.commands.recordA'}}
@@ -453,7 +453,7 @@
             <bdi dir="ltr"><kbd>@@</kbd></bdi> - {{__ 'macros.commands.rerun'}}
           </li>
         </ul>
-        <h2>{{__ 'cutAndPaste.title'}}</h2>
+        <h2 id="cut-and-paste">{{__ 'cutAndPaste.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>yy</kbd></bdi> - {{__ 'cutAndPaste.commands.yy'}}
@@ -527,7 +527,7 @@
             <bdi dir="ltr"><kbd>x</kbd></bdi> - {{__ 'cutAndPaste.commands.x'}}
           </li>
         </ul>
-        <h2>{{__ 'indentText.title'}}</h2>
+        <h2 id="indent-text">{{__ 'indentText.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>&#62;&#62;</kbd></bdi> - {{__ 'indentText.commands.greaterThanGreaterThan'}}
@@ -563,7 +563,7 @@
             <bdi dir="ltr"><kbd>]p</kbd></bdi> - {{__ 'indentText.commands.closeSquarep'}}
           </li>
         </ul>
-        <h2>{{__ 'exiting.title'}}</h2>
+        <h2 id="exiting">{{__ 'exiting.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:w</kbd></bdi> - {{__ 'exiting.commands.colonw'}}
@@ -584,7 +584,7 @@
             <bdi dir="ltr"><kbd>:wqa</kbd></bdi> - {{__ 'exiting.commands.colonwqa'}}
           </li>
         </ul>
-        <h2>{{__ 'searchAndReplace.title'}}</h2>
+        <h2 id="search-and-replace">{{__ 'searchAndReplace.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>/{{__ 'words.pattern'}}</kbd></bdi> - {{__ 'searchAndReplace.commands.forwardSlashPattern'}}
@@ -613,7 +613,7 @@
             <bdi dir="ltr"><kbd>:noh[lsearch]</kbd></bdi> - {{__ 'searchAndReplace.commands.colonnoh'}}
           </li>
         </ul>
-        <h2>{{__ 'searchMultipleFiles.title'}}</h2>
+        <h2 id="search-multiple-files">{{__ 'searchMultipleFiles.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:vim[grep] /{{__ 'words.pattern'}}/ {{__ 'words.file'}}</kbd></bdi> -
@@ -638,7 +638,7 @@
             <bdi dir="ltr"><kbd>:ccl[ose]</kbd></bdi> - {{__ 'searchMultipleFiles.commands.coloncclose'}}
           </li>
         </ul>
-        <h2>{{__ 'tabs.title'}}</h2>
+        <h2 id="tabs">{{__ 'tabs.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:tabnew</kbd> {{__ 'words.or'}} <kbd>:tabnew {{__ 'words.file'}}</kbd></bdi> -
@@ -673,7 +673,7 @@
     </div>
     <div class="grid-block">
       <div class="grid-lg-1-2">
-        <h2>{{__ 'workingWithMultipleFiles.title'}}</h2>
+        <h2 id="working-with-multiple-files">{{__ 'workingWithMultipleFiles.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>:e[dit] {{__ 'words.file'}}</kbd></bdi> - {{__ 'workingWithMultipleFiles.commands.colone'}}
@@ -758,7 +758,7 @@
         </ul>
       </div>
       <div class="grid-lg-1-2">
-        <h2>{{__ 'diff.title'}}</h2>
+        <h2 id="diff">{{__ 'diff.title'}}</h2>
         <ul>
           <li>
             <bdi dir="ltr"><kbd>zf</kbd></bdi> - {{__ 'diff.commands.zf'}}
