@@ -13,7 +13,11 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
   <meta http-equiv="cache-control" content="max-age=600" />
-  <meta name="description" content="{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
+  {{#if sponsorshipPage}}
+  <meta name="description" content="Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.">
+  {{else if pageDescription}}
+  <meta name="description" content="{{pageDescription}}">
+  {{/if}}
   <link rel="apple-touch-icon" sizes="48x48" href="/images/icons/icon-48x48.png" />
   <link rel="apple-touch-icon" sizes="72x72" href="/images/icons/icon-72x72.png" />
   <link rel="apple-touch-icon" sizes="96x96" href="/images/icons/icon-96x96.png" />
