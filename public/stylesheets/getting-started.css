@@ -24,6 +24,12 @@
   font-size: 24px;
 }
 
+.first-file-guide h3 {
+  margin: 16px 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
 .first-file-guide p {
   margin: 0 0 12px;
   line-height: 1.6;
@@ -97,6 +103,12 @@
     font-size: 14pt;
     margin-bottom: 6px;
     line-height: 1.2;
+    break-after: avoid;
+  }
+
+  .first-file-guide h3 {
+    font-size: 12pt;
+    margin: 8px 0 4px;
     break-after: avoid;
   }
 
