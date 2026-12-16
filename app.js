@@ -24,6 +24,10 @@ hbs.registerHelper("textDirection", function (lang) {
   return /^(ar|fa|he|ur)(?:[-_]|$)/i.test(lang) ? "rtl" : "ltr";
 });
 
+hbs.registerHelper("hasSponsorshipStyles", function (cheatSheetPage, sponsorshipPage, sponsor, sponsorInvitation) {
+  return Boolean(sponsorshipPage || (cheatSheetPage && (sponsor || sponsorInvitation)));
+});
+
 hbs.registerHelper("log", function (something) {
   console.log(something);
   return "" + something;
@@ -35,7 +39,7 @@ hbs.registerHelper("splitFirst", function (title) {
 
 app.set("packageVersion", packageJson.version);
 app.locals.sponsor = sponsorConfig();
-app.locals.sponsorInvitation = process.env.SPONSOR_INVITATION_ENABLED !== "false";
+app.locals.sponsorInvitation = process.env.SPONSOR_INVITATION_ENABLED === "true";
 app.set("languagesMetaData", metaData);
 
 app.engine(
