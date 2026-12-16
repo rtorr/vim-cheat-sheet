@@ -76,6 +76,11 @@
   },
   "editing": {
     "title": "Editing",
+    "composition": {
+      "intro": "In Normal mode, combine an operator (delete, change or yank) with a motion or text object.",
+      "d2w": "delete two words from the cursor (operator + counted motion)",
+      "ciQuote": "change text inside double quotes (operator + text object)"
+    },
     "commands": {
       "r": "replace a single character.",
       "R": "replace more than one character, until <kbd>ESC</kbd> is pressed.",
@@ -106,7 +111,10 @@
       "o": "move to other end of marked area",
       "CtrlPlusv": "start visual block mode",
       "O": "move to other corner of block",
-      "aw": "mark a word",
+      "aw": "select a word including adjacent whitespace",
+      "iw": "select a word without surrounding whitespace",
+      "aQuote": "select quoted text on the current line, including quotes and adjacent whitespace",
+      "iQuote": "select text inside quotes on the current line",
       "ab": "a block with ()",
       "aB": "a block with {}",
       "at": "a block with <> tags",
