@@ -27,17 +27,22 @@ test("first-file walkthrough is separate from the cheat sheet", async t => {
   assert.match(guide, /class="first-file-guide"/);
   assert.match(guide, /class="guide-nav"/);
   assert.match(guide, /<h3>Vim tutor<\/h3>/);
-  assert.match(guide, /<kbd>vimtutor<\/kbd>/);
+  assert.match(guide, /<pre><code>vimtutor<\/code><\/pre>/);
   assert.match(guide, /<h3>Vim user manual<\/h3>/);
   assert.match(guide, /<kbd>:help usr_toc\.txt<\/kbd>/);
-  assert.match(guide, /<kbd>:help u<\/kbd>/);
+  assert.match(guide, /<dt><kbd>:help u<\/kbd><\/dt><dd>/);
+  assert.match(guide, /<dt><kbd>:help usr_toc\.txt<\/kbd><\/dt><dd>/);
+  assert.match(guide, /<dt><kbd>Ctrl \+ \]<\/kbd><\/dt><dd>/);
+  assert.match(guide, /<dt><kbd>Ctrl \+ t<\/kbd><\/dt><dd>/);
+  assert.match(guide, /<dl class="guide-commands">/);
+  assert.doesNotMatch(guide, /<p>[^<]*<kbd>/);
   assert.match(guide, /href="https:\/\/vimhelp\.org\/usr_toc\.txt\.html"/);
   assert.deepEqual([...guide.matchAll(/<h2>(.*?)<\/h2>/g)].map(match => match[1]), [
     "Open a file", "Insert text", "Move, edit and undo", "Save and exit", "Keep practicing"
   ]);
   assert.match(guide, /href=['"]\/stylesheets\/getting-started\.css['"]/);
   assert.doesNotMatch(guide, /id="footer"|class="link-to-repo"/);
-  assert.match(guide, /<kbd>:q!<\/kbd> quits and discards unsaved changes/);
+  assert.match(guide, /<dt><kbd>:q!<\/kbd><\/dt><dd>Quit and discard unsaved changes\.<\/dd>/);
   assert.match(guide, /<a href="\/">Vim Cheat Sheet<\/a>/);
   assert.doesNotMatch(guide, /class="sponsorship-banner/);
   assert.doesNotMatch(guide, /class="commands-container"/);
@@ -58,5 +63,8 @@ test("first-file walkthrough is separate from the cheat sheet", async t => {
   const styles = await fetch(base + "/stylesheets/getting-started.css", { signal: AbortSignal.timeout(5000) });
   assert.equal(styles.status, 200);
   assert.match(styles.headers.get("content-type"), /^text\/css/);
-  assert.match(await styles.text(), /\.first-file-guide/);
+  const css = await styles.text();
+  assert.match(css, /\.first-file-guide/);
+  assert.match(css, /white-space: nowrap/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\)/);
 });
