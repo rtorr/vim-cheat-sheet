@@ -25,7 +25,8 @@ test("sponsorship is opt-in, bounded and HTTPS-only", () => {
 test("sponsorship page and optional banner render correctly", async t => {
   const app = require("../app");
   app.locals.sponsor = null;
-  app.locals.sponsorInvitation = true;
+  assert.equal(app.locals.sponsorInvitation, process.env.SPONSOR_INVITATION_ENABLED === "true");
+  app.locals.sponsorInvitation = false;
   const server = app.listen(0, "127.0.0.1");
   t.after(() => new Promise(resolve => {
     server.close(resolve);
@@ -57,7 +58,16 @@ test("sponsorship page and optional banner render correctly", async t => {
     }
     return html;
   }
+  for (const route of ["/", "/lang/ar/", "/lang/ja/"]) {
+    const html = await page(route);
+    assert.doesNotMatch(html, /class="sponsorship-banner/);
+    assert.doesNotMatch(html, /href=['"]\/stylesheets\/sponsorship\.css['"]/);
+    assert.match(html, /href="\/sponsor\/"/);
+    assert.match(html, /href=['"]\/stylesheets\/style\.css['"]/);
+  }
+  app.locals.sponsorInvitation = true;
   const disabled = await page("/");
+  assert.match(disabled, /href=['"]\/stylesheets\/sponsorship\.css['"]/);
   await page("/", false);
   const oldAnalytics = process.env.WEB_ANALYTICS_ENABLED;
   try {
@@ -86,6 +96,7 @@ test("sponsorship page and optional banner render correctly", async t => {
   for (const route of ["/", "/lang/ar/", "/lang/ja/"]) {
     const html = await page(route);
     assert.match(html, /class="sponsorship-banner sponsorship-live"/);
+    assert.match(html, /href=['"]\/stylesheets\/sponsorship\.css['"]/);
     assert.match(html, /rel="sponsored noopener noreferrer"/);
     assert.ok(html.indexOf('class="sponsorship-banner sponsorship-live"') < html.indexOf("<h1>"));
     assert.doesNotMatch(html, /class="sponsorship-banner sponsorship-invitation"/);
@@ -93,6 +104,7 @@ test("sponsorship page and optional banner render correctly", async t => {
     assert.doesNotMatch(html, /<script>example<\/script>/);
   }
   const info = await page("/sponsor/");
+  assert.match(info, /href=['"]\/stylesheets\/sponsorship\.css['"]/);
   assert.match(info, /<title>Sponsor Vim Cheat Sheet<\/title>/);
   assert.match(info, /Previous campaign with Warp\. Not an active advertisement\./);
   assert.match(info, /src="\/images\/svg\/warp-logo\.svg"/);
