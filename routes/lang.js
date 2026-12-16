@@ -1,7 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const { locales, metaData } = require('../locales');
-const { localeUrl } = require('../lib/seo');
+const { localeUrl, englishDescription } = require('../lib/seo');
 
 router.get('/:locale/', function(req, res) {
   const requestedLocale = req.params.locale;
@@ -11,6 +11,7 @@ router.get('/:locale/', function(req, res) {
   res.render('index', {
     cheatSheetPage: true,
     canonicalUrl: locale ? localeUrl(locale) : null,
+    pageDescription: locale === 'en_us' ? englishDescription : null,
     locale: locale || requestedLocale,
     languagesMetaData: req.app.get('languagesMetaData'),
     version: req.app.get('packageVersion')
