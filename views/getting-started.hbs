@@ -6,14 +6,14 @@
   <p class="guide-intro">Open a file, make a change and save it. You only need a few commands to get started.</p>
 
   <section>
-    <h2>1. Open a file</h2>
+    <h2>Open a file</h2>
     <p>With Vim installed, open a terminal in a directory where <code>vim-practice.txt</code> does not already exist.</p>
     <pre><code>vim vim-practice.txt</code></pre>
     <p>Vim starts in Normal mode. The keys you press are commands, not text.</p>
   </section>
 
   <section>
-    <h2>2. Insert text</h2>
+    <h2>Insert text</h2>
     <p>Press <kbd>i</kbd> to enter Insert mode. Type these two lines, pressing <kbd>Enter</kbd> between them.</p>
     <pre><code>Hello, Vim!
 Learning Vim.</code></pre>
@@ -21,7 +21,7 @@ Learning Vim.</code></pre>
   </section>
 
   <section>
-    <h2>3. Move, edit and undo</h2>
+    <h2>Move, edit and undo</h2>
     <p>In Normal mode, use <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd> and <kbd>l</kbd> to move left, down, up and right.</p>
     <p>Press <kbd>gg</kbd> then <kbd>0</kbd> to reach the first character of the file. Try these commands in order:</p>
     <ul>
@@ -33,7 +33,7 @@ Learning Vim.</code></pre>
   </section>
 
   <section>
-    <h2>4. Save and exit</h2>
+    <h2>Save and exit</h2>
     <p>Press <kbd>Esc</kbd>, type <kbd>:wq</kbd> and press <kbd>Enter</kbd>. Vim saves the file and returns you to the terminal.</p>
     <p>Other useful ways to exit or save:</p>
     <ul>
@@ -46,6 +46,10 @@ Learning Vim.</code></pre>
 
   <section class="guide-next">
     <h2>Keep practicing</h2>
-    <p>Run <kbd>vimtutor</kbd> in your terminal for an interactive lesson. For more commands, use the <a href="/">Vim Cheat Sheet</a> or read the <a href="https://vimhelp.org/usr_02.txt.html">Vim user manual</a>.</p>
+    <h3>Vim tutor</h3>
+    <p>Run <kbd>vimtutor</kbd> from your terminal for a hands-on lesson that takes about 30 minutes. Follow the instructions and practice directly in the tutorial file. You can make changes safely because Vim opens a copy.</p>
+    <h3>Vim user manual</h3>
+    <p>Inside Vim, press <kbd>Esc</kbd>, type <kbd>:help usr_toc.txt</kbd> and press <kbd>Enter</kbd> to open the table of contents. Use <kbd>Ctrl</kbd> + <kbd>]</kbd> to follow a topic under the cursor and <kbd>Ctrl</kbd> + <kbd>o</kbd> to go back. Type <kbd>:q</kbd> and press <kbd>Enter</kbd> to close help.</p>
+    <p>To look up a specific command, try <kbd>:help u</kbd> for undo. You can also read the <a href="https://vimhelp.org/usr_toc.txt.html">user manual online</a> or return to the <a href="/">Vim Cheat Sheet</a>.</p>
   </section>
 </article>
