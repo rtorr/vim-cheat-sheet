@@ -1,0 +1,169 @@
+/* Only loaded by the first-file walkthrough. */
+.first-file-guide {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  line-height: 1.6;
+}
+
+.first-file-guide .guide-nav a {
+  color: var(--brand);
+  font: 500 22px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.first-file-guide h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 20px 0 12px;
+  line-height: 1.15;
+}
+
+.first-file-guide h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.first-file-guide h3 {
+  margin: 16px 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.first-file-guide p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.first-file-guide section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.first-file-guide section > :last-child {
+  margin-bottom: 0;
+}
+
+.first-file-guide pre {
+  margin: 12px 0 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1em;
+}
+
+.first-file-guide kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+.first-file-guide .guide-commands {
+  margin: 8px 0 16px;
+}
+
+.first-file-guide .guide-commands > div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--divider);
+}
+
+.first-file-guide .guide-commands > div:last-child {
+  border-bottom: 0;
+}
+
+.first-file-guide dt,
+.first-file-guide dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.first-file-guide dd pre {
+  margin-bottom: 4px;
+}
+
+@media screen and (max-width: 35rem) {
+  .first-file-guide .guide-commands > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+}
+
+.first-file-guide a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.first-file-guide a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media print {
+  .first-file-guide {
+    max-width: none;
+    margin: 0;
+    padding: 0 10mm;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  .first-file-guide .guide-nav a {
+    font-size: 14pt;
+  }
+
+  .first-file-guide h1 {
+    font-size: 22pt;
+    margin: 10px 0 8px;
+  }
+
+  .first-file-guide h2 {
+    font-size: 14pt;
+    margin-bottom: 6px;
+    line-height: 1.2;
+    break-after: avoid;
+  }
+
+  .first-file-guide h3 {
+    font-size: 12pt;
+    margin: 8px 0 4px;
+    break-after: avoid;
+  }
+
+  .first-file-guide p {
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .first-file-guide section {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .first-file-guide pre {
+    margin: 6px 0 8px;
+    padding: 6px 10px;
+  }
+
+  .first-file-guide .guide-commands {
+    margin: 4px 0 6px;
+  }
+
+  .first-file-guide .guide-commands > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    padding: 3px 0;
+    gap: 4px 12px;
+    line-height: 1.35;
+    break-inside: avoid;
+  }
+
+  .first-file-guide pre {
+    break-inside: avoid;
+  }
+}

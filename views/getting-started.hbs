@@ -1,0 +1,74 @@
+<article class="first-file-guide">
+  <nav class="guide-nav" aria-label="Site navigation">
+    <a href="/">Vim Cheat Sheet</a>
+  </nav>
+  <h1>Getting started with Vim</h1>
+  <p class="guide-intro">Open a file, make a change and save it. You only need a few commands to get started.</p>
+
+  <section>
+    <h2>Open a file</h2>
+    <p>With Vim installed, run the following in your terminal. Choose a directory where the practice file does not already exist.</p>
+    <pre><code>vim vim-practice.txt</code></pre>
+    <p>Vim starts in Normal mode, where keys are commands rather than text.</p>
+  </section>
+
+  <section>
+    <h2>Insert text</h2>
+    <dl class="guide-commands">
+      <div>
+        <dt><kbd>i</kbd></dt>
+        <dd>Enter Insert mode. Type the two lines below, pressing Enter between them.
+          <pre><code>Hello, Vim!
+Learning Vim.</code></pre>
+        </dd>
+      </div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Return to Normal mode.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Move, edit and undo</h2>
+    <p>Try these movement keys in Normal mode.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></dt><dd>Move left, down, up and right, respectively.</dd></div>
+    </dl>
+    <p>Now follow these commands in order to practice editing.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>gg</kbd> then <kbd>0</kbd></dt><dd>Go to the first character of the file.</dd></div>
+      <div><dt><kbd>x</kbd></dt><dd>Delete the first character. The line becomes <code>ello, Vim!</code>.</dd></div>
+      <div><dt><kbd>u</kbd></dt><dd>Undo the deletion.</dd></div>
+      <div><dt><kbd>Ctrl + r</kbd></dt><dd>Redo the deletion.</dd></div>
+      <div><dt><kbd>u</kbd></dt><dd>Undo again to restore the original text.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Save and exit</h2>
+    <p>In Normal mode, type a command below and press Enter. Use the first one to finish the practice file.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>:wq</kbd></dt><dd>Save the file and quit Vim.</dd></div>
+      <div><dt><kbd>:w</kbd></dt><dd>Save without quitting.</dd></div>
+      <div><dt><kbd>:q</kbd></dt><dd>Quit if there are no unsaved changes.</dd></div>
+      <div><dt><kbd>:q!</kbd></dt><dd>Quit and discard unsaved changes.</dd></div>
+    </dl>
+  </section>
+
+  <section class="guide-next">
+    <h2>Keep practicing</h2>
+    <h3>Vim tutor</h3>
+    <p>Run this in your terminal for a hands-on lesson that takes about 30 minutes.</p>
+    <pre><code>vimtutor</code></pre>
+    <p>Follow the instructions and edit the tutorial file directly. Vim opens a copy, so it is safe to make changes.</p>
+
+    <h3>Vim user manual</h3>
+    <p>Open Vim and return to Normal mode with Escape. Type a command beginning with a colon and press Enter, or use the keyboard shortcuts directly.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>:help usr_toc.txt</kbd></dt><dd>Open the user manual's table of contents.</dd></div>
+      <div><dt><kbd>Ctrl + ]</kbd></dt><dd>Follow the help topic under the cursor.</dd></div>
+      <div><dt><kbd>Ctrl + t</kbd></dt><dd>Return to the previous help topic.</dd></div>
+      <div><dt><kbd>:help u</kbd></dt><dd>Look up a specific command, such as undo.</dd></div>
+      <div><dt><kbd>:q</kbd></dt><dd>Close the help window.</dd></div>
+    </dl>
+    <p>Read the <a href="https://vimhelp.org/usr_toc.txt.html">user manual online</a> or return to the <a href="/">Vim Cheat Sheet</a>.</p>
+  </section>
+</article>

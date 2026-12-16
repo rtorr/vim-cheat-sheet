@@ -5,14 +5,14 @@
   <meta charSet="utf-8" />
   <meta http-equiv="x-ua-compatible" content="ie=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet{{else}}{{__ 'page_title'}}{{/if}}</title>
+  <title>{{#if gettingStartedPage}}Getting started with Vim | Vim Cheat Sheet{{else if sponsorshipPage}}Sponsor Vim Cheat Sheet{{else}}{{__ 'page_title'}}{{/if}}</title>
   <link rel="shortcut icon" href="/images/icons/icon-48x48.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
   <meta http-equiv="cache-control" content="max-age=600" />
-  <meta name="description" content="{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
+  <meta name="description" content="{{#if gettingStartedPage}}Open, edit, save and close your first file in Vim, with examples of undo, redo and basic movement.{{else if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
   <link rel="apple-touch-icon" sizes="48x48" href="/images/icons/icon-48x48.png" />
   <link rel="apple-touch-icon" sizes="72x72" href="/images/icons/icon-72x72.png" />
   <link rel="apple-touch-icon" sizes="96x96" href="/images/icons/icon-96x96.png" />
@@ -22,6 +22,9 @@
   <link rel="apple-touch-icon" sizes="384x384" href="/images/icons/icon-384x384.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="/images/icons/icon-512x512.png" />
   <link rel='stylesheet' href='/stylesheets/style.css' />
+  {{#if gettingStartedPage}}
+  <link rel='stylesheet' href='/stylesheets/getting-started.css' />
+  {{/if}}
   {{#if (hasSponsorshipStyles cheatSheetPage sponsorshipPage sponsor sponsorInvitation)}}
   <link rel='stylesheet' href='/stylesheets/sponsorship.css' />
   {{/if}}
@@ -30,6 +33,7 @@
 <body>
   {{> sponsorship}}
   <div class="container">
+    {{#unless gettingStartedPage}}
     <div class="grid-block">
       <div class="grid-1">
         <h1>
@@ -39,8 +43,10 @@
         </h1>
       </div>
     </div>
+    {{/unless}}
     <div class="container">
       <main>{{{body}}}</main>
+      {{#unless gettingStartedPage}}
       <div>
         <div id="footer" class="grid-block" lang="en" dir="ltr">
           <div class="box">
@@ -95,6 +101,9 @@
                     .
                   </p>
                   <h3>More resources</h3>
+                  {{#if gettingStartedLink}}
+                  <p><a href="/getting-started/">Getting started with Vim</a></p>
+                  {{/if}}
                   <p>
                     Interactive Vim tutorial:
                     <a href="https://openvim.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Open Vim for an interactive Vim tutorial">
@@ -129,6 +138,7 @@
           <p>version: {{version}}</p>
         </div>
       </div>
+      {{/unless}}
     </div>
   </div>
   <script>
