@@ -56,19 +56,43 @@
 }
 
 .first-file-guide kbd {
+  display: inline-block;
   padding: 1px 4px;
+  white-space: nowrap;
 }
 
-.first-file-guide ul {
-  margin: 8px 0 12px;
+.first-file-guide .guide-commands {
+  margin: 8px 0 16px;
 }
 
-.first-file-guide li {
-  padding: 6px 0;
+.first-file-guide .guide-commands > div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--divider);
 }
 
-.first-file-guide li:last-child {
+.first-file-guide .guide-commands > div:last-child {
   border-bottom: 0;
+}
+
+.first-file-guide dt,
+.first-file-guide dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.first-file-guide dd pre {
+  margin-bottom: 4px;
+}
+
+@media screen and (max-width: 35rem) {
+  .first-file-guide .guide-commands > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
 }
 
 .first-file-guide a {
@@ -120,7 +144,6 @@
   .first-file-guide section {
     margin-top: 10px;
     padding-top: 8px;
-    break-inside: avoid;
   }
 
   .first-file-guide pre {
@@ -128,17 +151,19 @@
     padding: 6px 10px;
   }
 
-  .first-file-guide ul {
+  .first-file-guide .guide-commands {
     margin: 4px 0 6px;
   }
 
-  .first-file-guide li {
+  .first-file-guide .guide-commands > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
     padding: 3px 0;
+    gap: 4px 12px;
     line-height: 1.35;
+    break-inside: avoid;
   }
 
-  .first-file-guide pre,
-  .first-file-guide li {
+  .first-file-guide pre {
     break-inside: avoid;
   }
 }
