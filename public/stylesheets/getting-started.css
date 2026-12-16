@@ -79,8 +79,9 @@
   .first-file-guide {
     max-width: none;
     margin: 0;
-    padding: 0;
+    padding: 0 10mm;
     font-size: 11pt;
+    line-height: 1.35;
   }
 
   .first-file-guide .guide-nav a {
@@ -89,17 +90,39 @@
 
   .first-file-guide h1 {
     font-size: 22pt;
+    margin: 10px 0 8px;
   }
 
   .first-file-guide h2 {
     font-size: 14pt;
+    margin-bottom: 6px;
     line-height: 1.2;
     break-after: avoid;
   }
 
+  .first-file-guide p {
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
   .first-file-guide section {
-    margin-top: 12px;
+    margin-top: 10px;
     padding-top: 8px;
+    break-inside: avoid;
+  }
+
+  .first-file-guide pre {
+    margin: 6px 0 8px;
+    padding: 6px 10px;
+  }
+
+  .first-file-guide ul {
+    margin: 4px 0 6px;
+  }
+
+  .first-file-guide li {
+    padding: 3px 0;
+    line-height: 1.35;
   }
 
   .first-file-guide pre,
