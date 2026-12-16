@@ -78,6 +78,14 @@ test("crawl discovery lists canonical pages without changing existing routes", a
     const html = await response.text();
     const matches = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
     assert.deepEqual(matches.map(match => match[1]), [expectedUrl], path);
+    const descriptions = [...html.matchAll(/<meta name="description" content="([^"]*)">/g)].map(match => match[1]);
+    if (expectedUrl === site + "/") {
+      assert.deepEqual(descriptions, ["Vim command reference for cursor movement, editing, search and replace, registers, macros, windows and tabs."], path);
+    } else if (expectedUrl === site + "/sponsor/") {
+      assert.deepEqual(descriptions, ["Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability."], path);
+    } else {
+      assert.deepEqual(descriptions, [], path + " must not advertise an English description for translated content");
+    }
     return html;
   }
   for (const url of urls) {
@@ -100,5 +108,7 @@ test("crawl discovery lists canonical pages without changing existing routes", a
 
   const missing = await fetch(base + "/missing-seo-test");
   assert.equal(missing.status, 404);
-  assert.doesNotMatch(await missing.text(), /rel="canonical"/);
+  const missingHtml = await missing.text();
+  assert.doesNotMatch(missingHtml, /rel="canonical"/);
+  assert.doesNotMatch(missingHtml, /<meta name="description"/);
 });
