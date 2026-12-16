@@ -1,53 +1,51 @@
-<div class="container">
-  <div class="grid-block">
-    <div class="grid-1">
-      <p><a href="/">Vim Cheat Sheet</a></p>
-      <p>New to Vim? Practice opening, editing and saving a file before working on anything important.</p>
-    </div>
-  </div>
-  <div class="grid-block">
-    <div class="grid-lg-1-2">
-      <h2>Open a file</h2>
-      <p>In a terminal, run <kbd>vim vim-practice.txt</kbd> in a directory where that file does not already exist.</p>
-      <p>Vim opens in Normal mode. In this mode, keys are commands rather than text.</p>
-      <h2>Enter text</h2>
-      <ul>
-        <li>Press <kbd>i</kbd> to enter Insert mode.</li>
-        <li>Type <code>Hello, Vim!</code> and press <kbd>Enter</kbd>.</li>
-        <li>Type <code>Learning Vim.</code></li>
-        <li>Press <kbd>Esc</kbd> to return to Normal mode.</li>
-      </ul>
-      <h2>Move around</h2>
-      <ul>
-        <li><kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, <kbd>l</kbd>: left, down, up, right</li>
-        <li><kbd>w</kbd>: next word</li>
-        <li><kbd>0</kbd>: beginning of the line</li>
-        <li><kbd>$</kbd>: end of the line</li>
-        <li><kbd>gg</kbd>: first line</li>
-        <li><kbd>G</kbd>: last line</li>
-      </ul>
-      <p>Try <kbd>gg</kbd> then <kbd>0</kbd> to move to the start of your practice text.</p>
-    </div>
-    <div class="grid-lg-1-2">
-      <h2>Make and undo a change</h2>
-      <ul>
-        <li><kbd>x</kbd>: delete the character under the cursor</li>
-        <li><kbd>u</kbd>: undo the change</li>
-        <li><kbd>Ctrl</kbd> + <kbd>r</kbd>: redo the change</li>
-      </ul>
-      <p>At the start of your practice text, press <kbd>x</kbd>, then <kbd>u</kbd>, then <kbd>Ctrl</kbd> + <kbd>r</kbd> to see the effect of each command. Press <kbd>u</kbd> again to restore the text.</p>
-      <h2>Save and exit</h2>
-      <p>Press <kbd>Esc</kbd> first. Type one of the following commands and press <kbd>Enter</kbd>.</p>
-      <ul>
-        <li><kbd>:w</kbd>: save without quitting</li>
-        <li><kbd>:wq</kbd>: save and quit</li>
-        <li><kbd>:q</kbd>: quit if there are no unsaved changes</li>
-        <li><kbd>:q!</kbd>: quit and discard unsaved changes</li>
-      </ul>
-      <p>Use <kbd>:wq</kbd> to finish your practice file.</p>
-      <h2>Keep practicing</h2>
-      <p>Run <kbd>vimtutor</kbd> from the terminal for Vim's built-in interactive tutorial, or open <kbd>:help</kbd> inside Vim.</p>
-      <p><a href="/">Full Vim Cheat Sheet</a> · <a href="https://vimhelp.org/usr_02.txt.html">Vim user manual: first steps</a></p>
-    </div>
-  </div>
-</div>
+<article class="first-file-guide">
+  <nav class="guide-nav" aria-label="Site navigation">
+    <a href="/">Vim Cheat Sheet</a>
+  </nav>
+  <h1>Getting started with Vim</h1>
+  <p class="guide-intro">Open a file, make a change and save it. You only need a few commands to get started.</p>
+
+  <section>
+    <h2>1. Open a file</h2>
+    <p>With Vim installed, open a terminal in a directory where <code>vim-practice.txt</code> does not already exist.</p>
+    <pre><code>vim vim-practice.txt</code></pre>
+    <p>Vim starts in Normal mode. The keys you press are commands, not text.</p>
+  </section>
+
+  <section>
+    <h2>2. Insert text</h2>
+    <p>Press <kbd>i</kbd> to enter Insert mode. Type these two lines, pressing <kbd>Enter</kbd> between them.</p>
+    <pre><code>Hello, Vim!
+Learning Vim.</code></pre>
+    <p>Press <kbd>Esc</kbd> to return to Normal mode.</p>
+  </section>
+
+  <section>
+    <h2>3. Move, edit and undo</h2>
+    <p>In Normal mode, use <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd> and <kbd>l</kbd> to move left, down, up and right.</p>
+    <p>Press <kbd>gg</kbd> then <kbd>0</kbd> to reach the first character of the file. Try these commands in order:</p>
+    <ul>
+      <li><kbd>x</kbd> deletes the first character. The line becomes <code>ello, Vim!</code>.</li>
+      <li><kbd>u</kbd> restores the deleted character.</li>
+      <li><kbd>Ctrl</kbd> + <kbd>r</kbd> repeats the deletion (redo).</li>
+      <li><kbd>u</kbd> restores the original text again.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Save and exit</h2>
+    <p>Press <kbd>Esc</kbd>, type <kbd>:wq</kbd> and press <kbd>Enter</kbd>. Vim saves the file and returns you to the terminal.</p>
+    <p>Other useful ways to exit or save:</p>
+    <ul>
+      <li><kbd>:w</kbd> saves without quitting.</li>
+      <li><kbd>:q</kbd> quits if there are no unsaved changes.</li>
+      <li><kbd>:q!</kbd> quits and discards unsaved changes.</li>
+    </ul>
+    <p>Press <kbd>Enter</kbd> after each of these commands.</p>
+  </section>
+
+  <section class="guide-next">
+    <h2>Keep practicing</h2>
+    <p>Run <kbd>vimtutor</kbd> in your terminal for an interactive lesson. For more commands, use the <a href="/">Vim Cheat Sheet</a> or read the <a href="https://vimhelp.org/usr_02.txt.html">Vim user manual</a>.</p>
+  </section>
+</article>
