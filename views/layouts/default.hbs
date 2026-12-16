@@ -5,14 +5,14 @@
   <meta charSet="utf-8" />
   <meta http-equiv="x-ua-compatible" content="ie=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <title>{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet{{else}}{{__ 'page_title'}}{{/if}}</title>
+  <title>{{#if gettingStartedPage}}Getting started with Vim | Vim Cheat Sheet{{else if sponsorshipPage}}Sponsor Vim Cheat Sheet{{else}}{{__ 'page_title'}}{{/if}}</title>
   <link rel="shortcut icon" href="/images/icons/icon-48x48.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
   <meta http-equiv="cache-control" content="max-age=600" />
-  <meta name="description" content="{{#if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
+  <meta name="description" content="{{#if gettingStartedPage}}Open, edit, save and close your first file in Vim, with examples of undo, redo and basic movement.{{else if sponsorshipPage}}Sponsor Vim Cheat Sheet with an exclusive, developer-focused placement. Contact us for availability.{{else}}Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages.{{/if}}">
   <link rel="apple-touch-icon" sizes="48x48" href="/images/icons/icon-48x48.png" />
   <link rel="apple-touch-icon" sizes="72x72" href="/images/icons/icon-72x72.png" />
   <link rel="apple-touch-icon" sizes="96x96" href="/images/icons/icon-96x96.png" />
@@ -33,9 +33,9 @@
     <div class="grid-block">
       <div class="grid-1">
         <h1>
-          <a class="site-title" href="/">
+          {{#if gettingStartedPage}}Getting started with Vim{{else}}<a class="site-title" href="/">
             {{__ 'page_title'}}
-          </a>
+          </a>{{/if}}
         </h1>
       </div>
     </div>
