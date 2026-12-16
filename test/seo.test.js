@@ -33,8 +33,9 @@ test("crawl discovery lists canonical pages without changing existing routes", a
   assert.deepEqual(urls.slice().sort(), expected.slice().sort());
   assert.equal(new Set(urls).size, urls.length);
 
-  for (const { lang } of metaData) {
-    assert.ok(locales.includes(lang), "Footer link must match a configured locale: " + lang);
+  for (const { locale, path } of metaData) {
+    assert.ok(locales.includes(locale), locale);
+    assert.ok(urls.includes(site + path), path);
   }
 
   async function canonical(path, expectedUrl) {
@@ -43,6 +44,7 @@ test("crawl discovery lists canonical pages without changing existing routes", a
     const html = await response.text();
     const matches = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
     assert.deepEqual(matches.map(match => match[1]), [expectedUrl], path);
+    return html;
   }
   for (const url of urls) {
     await canonical(new URL(url).pathname, url);
@@ -50,6 +52,17 @@ test("crawl discovery lists canonical pages without changing existing routes", a
   await canonical("/?utm_source=test", site + "/");
   await canonical("/lang/en_us/", site + "/");
   await canonical("/lang/ar/", site + "/lang/ar");
+  for (const { lang, locale, path } of metaData) {
+    if (lang !== locale) {
+      const oldHtml = await canonical("/lang/" + encodeURIComponent(lang), site + path);
+      const newHtml = await canonical(path, site + path);
+      assert.equal(oldHtml, newHtml, lang + " alias must render the same page");
+    }
+  }
+  const home = await canonical("/", site + "/");
+  for (const { path } of metaData) {
+    assert.ok(home.includes('href="' + path + '"'), path);
+  }
 
   const missing = await fetch(base + "/missing-seo-test");
   assert.equal(missing.status, 404);
