@@ -1,0 +1,109 @@
+/* Only loaded by the first-file walkthrough. */
+.first-file-guide {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  line-height: 1.6;
+}
+
+.first-file-guide .guide-nav a {
+  color: var(--brand);
+  font: 500 22px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.first-file-guide h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 20px 0 12px;
+  line-height: 1.15;
+}
+
+.first-file-guide h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.first-file-guide p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.first-file-guide section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.first-file-guide section > :last-child {
+  margin-bottom: 0;
+}
+
+.first-file-guide pre {
+  margin: 12px 0 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1em;
+}
+
+.first-file-guide kbd {
+  padding: 1px 4px;
+}
+
+.first-file-guide ul {
+  margin: 8px 0 12px;
+}
+
+.first-file-guide li {
+  padding: 6px 0;
+}
+
+.first-file-guide li:last-child {
+  border-bottom: 0;
+}
+
+.first-file-guide a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.first-file-guide a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media print {
+  .first-file-guide {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .first-file-guide .guide-nav a {
+    font-size: 14pt;
+  }
+
+  .first-file-guide h1 {
+    font-size: 22pt;
+  }
+
+  .first-file-guide h2 {
+    font-size: 14pt;
+    line-height: 1.2;
+    break-after: avoid;
+  }
+
+  .first-file-guide section {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+
+  .first-file-guide pre,
+  .first-file-guide li {
+    break-inside: avoid;
+  }
+}
