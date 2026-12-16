@@ -103,6 +103,7 @@
     "commands": {
       "v": "start characterwise visual mode",
       "V": "start linewise visual mode",
+      "ggVG": "select all lines in the current buffer",
       "o": "move to other end of marked area",
       "CtrlPlusv": "start visual block mode",
       "O": "move to other corner of block",
@@ -263,9 +264,13 @@
     "commands": {
       "forwardSlashPattern": "search for pattern",
       "questionMarkPattern": "search backward for pattern",
+      "star": "search forward for the word nearest the cursor",
+      "hash": "search backward for the word nearest the cursor",
       "backslashVpattern": "'very magic' pattern: non-alphanumeric characters are interpreted as special regex symbols (no escaping needed)",
       "n": "repeat search in same direction",
       "N": "repeat search in opposite direction",
+      "gn": "select the current or next search match",
+      "gN": "select the current or previous search match",
       "colonPercentForwardSlashOldForwardSlashNewForwardSlashg": "replace all old with new throughout file",
       "colonPercentForwardSlashOldForwardSlashNewForwardSlashgc": "replace all old with new throughout file with confirmations",
       "colonnoh": "remove highlighting of search matches"
