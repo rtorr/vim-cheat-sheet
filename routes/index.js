@@ -1,20 +1,14 @@
 var express = require('express');
 var router = express.Router();
 const { locales } = require('../locales');
-const { siteUrl, localeUrl } = require('../lib/seo');
+const { siteUrl, localeUrl, sitemapXml } = require('../lib/seo');
 
 router.get('/robots.txt', function(req, res) {
   res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
 });
 
 router.get('/sitemap.xml', function(req, res) {
-  const urls = [...new Set(locales.map(localeUrl)), `${siteUrl}/sponsor/`];
-  res.type('application/xml').send(
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n') +
-    '\n</urlset>\n'
-  );
+  res.type('application/xml').send(sitemapXml(locales));
 });
 
 router.get('/', function(req, res) {
