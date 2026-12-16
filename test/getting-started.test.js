@@ -26,8 +26,14 @@ test("first-file walkthrough is separate from the cheat sheet", async t => {
   assert.match(guide, /<pre><code>Hello, Vim!\nLearning Vim\.<\/code><\/pre>/);
   assert.match(guide, /class="first-file-guide"/);
   assert.match(guide, /class="guide-nav"/);
+  assert.match(guide, /<h3>Vim tutor<\/h3>/);
+  assert.match(guide, /<kbd>vimtutor<\/kbd>/);
+  assert.match(guide, /<h3>Vim user manual<\/h3>/);
+  assert.match(guide, /<kbd>:help usr_toc\.txt<\/kbd>/);
+  assert.match(guide, /<kbd>:help u<\/kbd>/);
+  assert.match(guide, /href="https:\/\/vimhelp\.org\/usr_toc\.txt\.html"/);
   assert.deepEqual([...guide.matchAll(/<h2>(.*?)<\/h2>/g)].map(match => match[1]), [
-    "1. Open a file", "2. Insert text", "3. Move, edit and undo", "4. Save and exit", "Keep practicing"
+    "Open a file", "Insert text", "Move, edit and undo", "Save and exit", "Keep practicing"
   ]);
   assert.match(guide, /href=['"]\/stylesheets\/getting-started\.css['"]/);
   assert.doesNotMatch(guide, /id="footer"|class="link-to-repo"/);
