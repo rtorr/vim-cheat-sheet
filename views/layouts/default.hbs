@@ -22,7 +22,9 @@
   <link rel="apple-touch-icon" sizes="384x384" href="/images/icons/icon-384x384.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="/images/icons/icon-512x512.png" />
   <link rel='stylesheet' href='/stylesheets/style.css' />
+  {{#if (hasSponsorshipStyles cheatSheetPage sponsorshipPage sponsor sponsorInvitation)}}
   <link rel='stylesheet' href='/stylesheets/sponsorship.css' />
+  {{/if}}
 </head>
 
 <body>
