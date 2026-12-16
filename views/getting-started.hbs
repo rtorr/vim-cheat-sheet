@@ -7,49 +7,68 @@
 
   <section>
     <h2>Open a file</h2>
-    <p>With Vim installed, open a terminal in a directory where <code>vim-practice.txt</code> does not already exist.</p>
+    <p>With Vim installed, run the following in your terminal. Choose a directory where the practice file does not already exist.</p>
     <pre><code>vim vim-practice.txt</code></pre>
-    <p>Vim starts in Normal mode. The keys you press are commands, not text.</p>
+    <p>Vim starts in Normal mode, where keys are commands rather than text.</p>
   </section>
 
   <section>
     <h2>Insert text</h2>
-    <p>Press <kbd>i</kbd> to enter Insert mode. Type these two lines, pressing <kbd>Enter</kbd> between them.</p>
-    <pre><code>Hello, Vim!
+    <dl class="guide-commands">
+      <div>
+        <dt><kbd>i</kbd></dt>
+        <dd>Enter Insert mode. Type the two lines below, pressing Enter between them.
+          <pre><code>Hello, Vim!
 Learning Vim.</code></pre>
-    <p>Press <kbd>Esc</kbd> to return to Normal mode.</p>
+        </dd>
+      </div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Return to Normal mode.</dd></div>
+    </dl>
   </section>
 
   <section>
     <h2>Move, edit and undo</h2>
-    <p>In Normal mode, use <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd> and <kbd>l</kbd> to move left, down, up and right.</p>
-    <p>Press <kbd>gg</kbd> then <kbd>0</kbd> to reach the first character of the file. Try these commands in order:</p>
-    <ul>
-      <li><kbd>x</kbd> deletes the first character. The line becomes <code>ello, Vim!</code>.</li>
-      <li><kbd>u</kbd> restores the deleted character.</li>
-      <li><kbd>Ctrl</kbd> + <kbd>r</kbd> repeats the deletion (redo).</li>
-      <li><kbd>u</kbd> restores the original text again.</li>
-    </ul>
+    <p>Try these movement keys in Normal mode.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></dt><dd>Move left, down, up and right, respectively.</dd></div>
+    </dl>
+    <p>Now follow these commands in order to practice editing.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>gg</kbd> then <kbd>0</kbd></dt><dd>Go to the first character of the file.</dd></div>
+      <div><dt><kbd>x</kbd></dt><dd>Delete the first character. The line becomes <code>ello, Vim!</code>.</dd></div>
+      <div><dt><kbd>u</kbd></dt><dd>Undo the deletion.</dd></div>
+      <div><dt><kbd>Ctrl + r</kbd></dt><dd>Redo the deletion.</dd></div>
+      <div><dt><kbd>u</kbd></dt><dd>Undo again to restore the original text.</dd></div>
+    </dl>
   </section>
 
   <section>
     <h2>Save and exit</h2>
-    <p>Press <kbd>Esc</kbd>, type <kbd>:wq</kbd> and press <kbd>Enter</kbd>. Vim saves the file and returns you to the terminal.</p>
-    <p>Other useful ways to exit or save:</p>
-    <ul>
-      <li><kbd>:w</kbd> saves without quitting.</li>
-      <li><kbd>:q</kbd> quits if there are no unsaved changes.</li>
-      <li><kbd>:q!</kbd> quits and discards unsaved changes.</li>
-    </ul>
-    <p>Press <kbd>Enter</kbd> after each of these commands.</p>
+    <p>In Normal mode, type a command below and press Enter. Use the first one to finish the practice file.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>:wq</kbd></dt><dd>Save the file and quit Vim.</dd></div>
+      <div><dt><kbd>:w</kbd></dt><dd>Save without quitting.</dd></div>
+      <div><dt><kbd>:q</kbd></dt><dd>Quit if there are no unsaved changes.</dd></div>
+      <div><dt><kbd>:q!</kbd></dt><dd>Quit and discard unsaved changes.</dd></div>
+    </dl>
   </section>
 
   <section class="guide-next">
     <h2>Keep practicing</h2>
     <h3>Vim tutor</h3>
-    <p>Run <kbd>vimtutor</kbd> from your terminal for a hands-on lesson that takes about 30 minutes. Follow the instructions and practice directly in the tutorial file. You can make changes safely because Vim opens a copy.</p>
+    <p>Run this in your terminal for a hands-on lesson that takes about 30 minutes.</p>
+    <pre><code>vimtutor</code></pre>
+    <p>Follow the instructions and edit the tutorial file directly. Vim opens a copy, so it is safe to make changes.</p>
+
     <h3>Vim user manual</h3>
-    <p>Inside Vim, press <kbd>Esc</kbd>, type <kbd>:help usr_toc.txt</kbd> and press <kbd>Enter</kbd> to open the table of contents. Use <kbd>Ctrl</kbd> + <kbd>]</kbd> to follow a topic under the cursor and <kbd>Ctrl</kbd> + <kbd>o</kbd> to go back. Type <kbd>:q</kbd> and press <kbd>Enter</kbd> to close help.</p>
-    <p>To look up a specific command, try <kbd>:help u</kbd> for undo. You can also read the <a href="https://vimhelp.org/usr_toc.txt.html">user manual online</a> or return to the <a href="/">Vim Cheat Sheet</a>.</p>
+    <p>Open Vim and return to Normal mode with Escape. Type a command beginning with a colon and press Enter, or use the keyboard shortcuts directly.</p>
+    <dl class="guide-commands">
+      <div><dt><kbd>:help usr_toc.txt</kbd></dt><dd>Open the user manual's table of contents.</dd></div>
+      <div><dt><kbd>Ctrl + ]</kbd></dt><dd>Follow the help topic under the cursor.</dd></div>
+      <div><dt><kbd>Ctrl + t</kbd></dt><dd>Return to the previous help topic.</dd></div>
+      <div><dt><kbd>:help u</kbd></dt><dd>Look up a specific command, such as undo.</dd></div>
+      <div><dt><kbd>:q</kbd></dt><dd>Close the help window.</dd></div>
+    </dl>
+    <p>Read the <a href="https://vimhelp.org/usr_toc.txt.html">user manual online</a> or return to the <a href="/">Vim Cheat Sheet</a>.</p>
   </section>
 </article>
