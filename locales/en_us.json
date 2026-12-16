@@ -56,7 +56,7 @@
     "title": "Insert mode - inserting/appending text",
     "commands": {
       "i": "insert before the cursor",
-      "I": "insert at the beginning of the line",
+      "I": "insert before the first non-blank character of the line",
       "a": "insert (append) after the cursor",
       "A": "insert (append) at the end of the line",
       "o": "append (open) a new line below the current line",
@@ -101,7 +101,7 @@
   "markingText": {
     "title": "Marking text (visual mode)",
     "commands": {
-      "v": "start visual mode, mark lines, then do a command (like y-yank)",
+      "v": "start characterwise visual mode",
       "V": "start linewise visual mode",
       "o": "move to other end of marked area",
       "CtrlPlusv": "start visual block mode",
@@ -206,10 +206,10 @@
       "yiw": "yank (copy) word under the cursor",
       "yaw": "yank (copy) word under the cursor and the space after or before it",
       "yDollar": "yank (copy) to end of line",
-      "p": "put (paste) the clipboard after cursor",
-      "P": "put (paste) before cursor",
-      "gp": "put (paste) the clipboard after cursor and leave cursor after the new text",
-      "gP": "put (paste) before cursor and leave cursor after the new text",
+      "p": "put (paste) text from a register after the cursor (below the line for linewise text)",
+      "P": "put (paste) text from a register before the cursor (above the line for linewise text)",
+      "gp": "like p, but leave the cursor after the new text",
+      "gP": "like P, but leave the cursor after the new text",
       "dd": "delete (cut) a line",
       "twodd": "delete (cut) 2 lines",
       "dw": "delete (cut) the characters of the word from the cursor position to the start of the next word",
@@ -255,7 +255,7 @@
       "colonx": "write (save) and quit",
       "colonq": "quit (fails if there are unsaved changes)",
       "colonqbang": "quit and throw away unsaved changes",
-      "colonwqa": "write (save) and quit on all tabs"
+      "colonwqa": "write (save) all changed buffers and exit Vim"
     }
   },
   "searchAndReplace": {
