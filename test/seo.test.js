@@ -33,6 +33,40 @@ test("crawl discovery lists canonical pages without changing existing routes", a
   assert.deepEqual(urls.slice().sort(), expected.slice().sort());
   assert.equal(new Set(urls).size, urls.length);
 
+  assert.match(xml, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+  const expectedLanguages = {
+    ar: "ar", bn: "bn", ca: "ca", cs: "cs", da_dk: "da",
+    de_de: "de", el_gr: "el", en_us: "en", eo: "eo", es_es: "es",
+    fa_ir: "fa", fi: "fi", fr_fr: "fr", gl: "gl", he: "he",
+    hr: "hr", hu_hu: "hu", id: "id", it: "it", ja: "ja",
+    ka_ge: "ka", km: "km", ko: "ko", mn: "mn", my: "my",
+    nl_nl: "nl", no_nb: "nb", pl_pl: "pl", pt_br: "pt-BR",
+    pt_pt: "pt-PT", ro: "ro", ru: "ru", si_lk: "si", sk: "sk",
+    sv: "sv", th: "th", tr: "tr", uk: "uk", uz: "uz",
+    vi_vn: "vi", zh_cn: "zh-Hans", zh_tw: "zh-Hant"
+  };
+  assert.deepEqual(Object.keys(expectedLanguages).sort(), locales.slice().sort());
+  const expectedAlternates = locales.map(locale => [
+    expectedLanguages[locale],
+    locale === "en_us" ? site + "/" : site + "/lang/" + encodeURIComponent(locale)
+  ]);
+  expectedAlternates.push(["x-default", site + "/"]);
+  assert.equal(new Set(expectedAlternates.map(([lang]) => lang)).size, expectedAlternates.length);
+
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  assert.equal(entries.length, urls.length);
+  for (const [, entry] of entries) {
+    const url = entry.match(/<loc>([^<]+)<\/loc>/)[1];
+    const alternates = [...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)]
+      .map(match => [match[1], match[2]]);
+    if (url === site + "/sponsor/") {
+      assert.deepEqual(alternates, []);
+    } else {
+      assert.deepEqual(alternates, expectedAlternates, url);
+      assert.ok(alternates.some(([lang, href]) => lang !== "x-default" && href === url), url);
+    }
+  }
+
   for (const { locale, path } of metaData) {
     assert.ok(locales.includes(locale), locale);
     assert.ok(urls.includes(site + path), path);
