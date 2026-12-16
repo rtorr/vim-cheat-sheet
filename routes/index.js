@@ -10,6 +10,15 @@ router.get('/', function(req, res) {
   });
 });
 
+router.get('/getting-started/', function(req, res) {
+  res.render('getting-started', {
+    locale: 'en_us',
+    gettingStartedPage: true,
+    languagesMetaData: req.app.get('languagesMetaData'),
+    version: req.app.get('packageVersion')
+  });
+});
+
 router.get('/sponsor/', function(req, res) {
   res.render('sponsor', {
     locale: 'en_us',
