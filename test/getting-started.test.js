@@ -22,9 +22,17 @@ test("first-file walkthrough is separate from the cheat sheet", async t => {
   assert.match(guide, /<title>Getting started with Vim \| Vim Cheat Sheet<\/title>/);
   assert.match(guide, /<h1>\s*Getting started with Vim\s*<\/h1>/);
   assert.equal((guide.match(/<h1>/g) || []).length, 1);
-  assert.match(guide, /<kbd>vim vim-practice\.txt<\/kbd>/);
-  assert.match(guide, /<kbd>:q!<\/kbd>: quit and discard unsaved changes/);
-  assert.match(guide, /<a href="\/">Full Vim Cheat Sheet<\/a>/);
+  assert.match(guide, /<pre><code>vim vim-practice\.txt<\/code><\/pre>/);
+  assert.match(guide, /<pre><code>Hello, Vim!\nLearning Vim\.<\/code><\/pre>/);
+  assert.match(guide, /class="first-file-guide"/);
+  assert.match(guide, /class="guide-nav"/);
+  assert.deepEqual([...guide.matchAll(/<h2>(.*?)<\/h2>/g)].map(match => match[1]), [
+    "1. Open a file", "2. Insert text", "3. Move, edit and undo", "4. Save and exit", "Keep practicing"
+  ]);
+  assert.match(guide, /href=['"]\/stylesheets\/getting-started\.css['"]/);
+  assert.doesNotMatch(guide, /id="footer"|class="link-to-repo"/);
+  assert.match(guide, /<kbd>:q!<\/kbd> quits and discards unsaved changes/);
+  assert.match(guide, /<a href="\/">Vim Cheat Sheet<\/a>/);
   assert.doesNotMatch(guide, /class="sponsorship-banner/);
   assert.doesNotMatch(guide, /class="commands-container"/);
 
@@ -32,11 +40,17 @@ test("first-file walkthrough is separate from the cheat sheet", async t => {
   assert.match(home, /<title>Vim Cheat Sheet<\/title>/);
   assert.match(home, /content="Explore Vim Cheat Sheet for concise Vim commands and shortcuts in many languages\."/);
   assert.match(home, /class="commands-container"/);
-  assert.doesNotMatch(home, /Getting started with Vim|vim-practice\.txt/);
+  assert.equal((home.match(/<a href="\/getting-started\/">Getting started with Vim<\/a>/g) || []).length, 1);
+  assert.doesNotMatch(home, /vim-practice\.txt|first-file-guide|getting-started\.css/);
   const ar = await page("/lang/ar/");
   assert.match(ar, /<html lang="ar" dir="rtl">/);
   assert.match(ar, /<title>ورقة مرجعية لأوامر Vim<\/title>/);
-  assert.doesNotMatch(ar, /Getting started with Vim|vim-practice\.txt/);
+  assert.doesNotMatch(ar, /Getting started with Vim|vim-practice\.txt|getting-started\.css/);
   const sponsor = await page("/sponsor/");
   assert.match(sponsor, /<title>Sponsor Vim Cheat Sheet<\/title>/);
+  assert.doesNotMatch(sponsor, /getting-started\.css|href="\/getting-started\/"/);
+  const styles = await fetch(base + "/stylesheets/getting-started.css", { signal: AbortSignal.timeout(5000) });
+  assert.equal(styles.status, 200);
+  assert.match(styles.headers.get("content-type"), /^text\/css/);
+  assert.match(await styles.text(), /\.first-file-guide/);
 });
