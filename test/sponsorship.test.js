@@ -23,6 +23,12 @@ test("sponsorship is opt-in, bounded and HTTPS-only", () => {
 });
 
 test("sponsorship page and optional banner render correctly", async t => {
+  const oldEthicalAds = process.env.ETHICAL_ADS_ENABLED;
+  process.env.ETHICAL_ADS_ENABLED = "false";
+  t.after(() => {
+    if (oldEthicalAds === undefined) delete process.env.ETHICAL_ADS_ENABLED;
+    else process.env.ETHICAL_ADS_ENABLED = oldEthicalAds;
+  });
   const app = require("../app");
   app.locals.sponsor = null;
   assert.equal(app.locals.sponsorInvitation, process.env.SPONSOR_INVITATION_ENABLED === "true");
@@ -117,4 +123,30 @@ test("sponsorship page and optional banner render correctly", async t => {
   assert.doesNotMatch(info, /class="sponsorship-banner sponsorship-invitation"/);
   app.locals.sponsor = null;
   assert.doesNotMatch(await page("/sponsor/"), /class="sponsorship-banner sponsorship-invitation"/);
+
+  // EthicalAds is active on production reference pages only, and a direct
+  // sponsorship takes precedence. Do not request ads from local/preview hosts.
+  delete process.env.ETHICAL_ADS_ENABLED;
+  const client = /https:\/\/media\.ethicalads\.io\/media\/client\/ethicalads\.min\.js/g;
+  const placement = /data-ea-publisher="vimrtorrcom"/g;
+  function assertAds(html, count) {
+    assert.equal((html.match(client) || []).length, count);
+    assert.equal((html.match(placement) || []).length, count);
+  }
+  for (const route of ["/", "/lang/ar/", "/lang/ja/"]) {
+    const html = await page(route);
+    assertAds(html, 1);
+    assert.match(html, /class="flat adaptive" data-ea-publisher="vimrtorrcom" data-ea-type="text"/);
+    assert.ok(html.indexOf('class="ethicalads-banner"') < html.indexOf("<h1>"));
+    assert.doesNotMatch(html, /class="sponsorship-banner sponsorship-(invitation|live)"/);
+    assertAds(await page(route, false), 0);
+  }
+  assertAds(await page("/sponsor/"), 0);
+  assertAds(await page("/getting-started/"), 0);
+  assertAds(await (await request("/nonexistent-ethicalads-test")).text(), 0);
+  app.locals.sponsor = sponsorConfig(env);
+  assertAds(await page("/"), 0);
+  app.locals.sponsor = null;
+  process.env.ETHICAL_ADS_ENABLED = "false";
+  assertAds(await page("/"), 0);
 });

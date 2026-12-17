@@ -28,6 +28,10 @@ hbs.registerHelper("hasSponsorshipStyles", function (cheatSheetPage, sponsorship
   return Boolean(sponsorshipPage || (cheatSheetPage && (sponsor || sponsorInvitation)));
 });
 
+hbs.registerHelper("showEthicalAds", function (cheatSheetPage, ethicalAdsEligible, sponsor) {
+  return Boolean(cheatSheetPage && ethicalAdsEligible && !sponsor);
+});
+
 hbs.registerHelper("log", function (something) {
   console.log(something);
   return "" + something;
@@ -57,6 +61,8 @@ app.use(i18n.init);
 app.use(function (req, res, next) {
   // Do not contaminate production statistics with local or preview traffic.
   res.locals.webAnalytics = process.env.WEB_ANALYTICS_ENABLED !== "false" &&
+    req.hostname === "vim.rtorr.com";
+  res.locals.ethicalAdsEligible = process.env.ETHICAL_ADS_ENABLED !== "false" &&
     req.hostname === "vim.rtorr.com";
   next();
 });

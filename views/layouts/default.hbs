@@ -150,6 +150,9 @@
       });
     }
   </script>
+  {{#if (showEthicalAds cheatSheetPage ethicalAdsEligible sponsor)}}
+  <script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+  {{/if}}
   {{#if webAnalytics}}
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68816a6962844eb982f64d15bd49579d"}'></script>
