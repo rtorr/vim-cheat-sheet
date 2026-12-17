@@ -28,6 +28,9 @@
   {{#if (hasSponsorshipStyles cheatSheetPage sponsorshipPage sponsor sponsorInvitation)}}
   <link rel='stylesheet' href='/stylesheets/sponsorship.css' />
   {{/if}}
+  {{#if (showEthicalAds cheatSheetPage ethicalAdsEligible sponsor)}}
+  <link rel="stylesheet" href="/stylesheets/ethicalads.css" />
+  {{/if}}
 </head>
 
 <body>

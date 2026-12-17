@@ -132,6 +132,11 @@ test("sponsorship page and optional banner render correctly", async t => {
   function assertAds(html, count) {
     assert.equal((html.match(client) || []).length, count);
     assert.equal((html.match(placement) || []).length, count);
+    assert.equal((html.match(/href="\/stylesheets\/ethicalads\.css"/g) || []).length, count);
+    if (count) {
+      assert.ok(html.indexOf('href="/stylesheets/ethicalads.css"') < html.indexOf("</head>"));
+      assert.ok(html.indexOf('href="/stylesheets/ethicalads.css"') < html.indexOf('class="ethicalads-banner"'));
+    }
   }
   for (const route of ["/", "/lang/ar/", "/lang/ja/"]) {
     const html = await page(route);

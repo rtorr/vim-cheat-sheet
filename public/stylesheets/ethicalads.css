@@ -1,0 +1,39 @@
+/* Reserve the ad slot on first paint, before the async client loads.
+   Keep it reserved even if the client returns no ad. Allow unusually long
+   creatives or larger user fonts to expand instead of clipping the ad. */
+.ethicalads-banner {
+  display: flow-root;
+  max-width: 1170px;
+  min-block-size: 6rem;
+  margin-inline: auto;
+  padding: 8px 20px;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.ethicalads-banner [data-ea-publisher] {
+  --ea-font-size: .875rem;
+  display: flow-root;
+}
+
+.ethicalads-banner [data-ea-publisher].loaded .ea-content {
+  margin: 0 0 4px;
+  padding: 8px;
+}
+
+.ethicalads-banner [data-ea-publisher].loaded .ea-callout {
+  margin: 0;
+  padding-inline: 8px;
+}
+
+@media screen and (max-width: 768px) {
+  .ethicalads-banner { min-block-size: 7.5rem; }
+}
+
+@media screen and (max-width: 360px) {
+  .ethicalads-banner { min-block-size: 9rem; }
+}
+
+@media print {
+  .ethicalads-banner { display: none !important; }
+}
