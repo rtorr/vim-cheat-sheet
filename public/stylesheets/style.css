@@ -345,3 +345,16 @@ code {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* A single advertisement above the reference, outside the command grid. */
+.ethicalads-banner {
+  max-width: 1170px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .ethicalads-banner { display: none !important; }
+}

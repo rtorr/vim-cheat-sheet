@@ -6,6 +6,10 @@
     <strong>{{sponsor.name}}</strong> — {{sponsor.message}}
   </a>
 </aside>
+{{else if (showEthicalAds cheatSheetPage ethicalAdsEligible sponsor)}}
+<div class="ethicalads-banner" lang="en" dir="ltr">
+  <div class="flat adaptive" data-ea-publisher="vimrtorrcom" data-ea-type="text"></div>
+</div>
 {{else}}
 {{#if sponsorInvitation}}
 <aside class="sponsorship-banner sponsorship-invitation" lang="en" dir="ltr" aria-label="Sponsorship opportunity">
