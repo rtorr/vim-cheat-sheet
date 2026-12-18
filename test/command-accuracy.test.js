@@ -3,7 +3,7 @@ const { once } = require("node:events");
 const { test } = require("node:test");
 const { locales } = require("../locales");
 
-test("yank commands are grouped by their default Vim behavior in every edition", async t => {
+test("core command entries render correctly in every edition", async t => {
   const app = require("../app");
   const server = app.listen(0, "127.0.0.1");
   t.after(() => new Promise((resolve, reject) => {
@@ -23,6 +23,18 @@ test("yank commands are grouped by their default Vim behavior in every edition",
     assert.ok(yy && yDollar, route);
     assert.match(yy, /<kbd>Y<\/kbd>/, route);
     assert.doesNotMatch(yDollar, /<kbd>Y<\/kbd>/, route);
+    for (const [command, key] of [
+      ["ggVG", "markingText.commands.ggVG"],
+      ["*", "searchAndReplace.commands.star"],
+      ["#", "searchAndReplace.commands.hash"],
+      ["gn", "searchAndReplace.commands.gn"],
+      ["gN", "searchAndReplace.commands.gN"]
+    ]) {
+      const entries = rows.filter(row => row.trimStart().startsWith('<bdi dir="ltr"><kbd>' + command + '</kbd></bdi> - '));
+      assert.equal(entries.length, 1, route + ": " + command);
+      const description = entries[0].split("</bdi> - ")[1].trim();
+      assert.ok(description && description !== key, route + ": " + key);
+    }
   }
 
   const response = await fetch(base + "/");
@@ -34,7 +46,12 @@ test("yank commands are grouped by their default Vim behavior in every edition",
     "put (paste) text from a register before the cursor (above the line for linewise text)",
     "like p, but leave the cursor after the new text",
     "like P, but leave the cursor after the new text",
-    "write (save) all changed buffers and exit Vim"
+    "write (save) all changed buffers and exit Vim",
+    "select all lines in the current buffer",
+    "search forward for the word nearest the cursor",
+    "search backward for the word nearest the cursor",
+    "select the current or next search match",
+    "select the current or previous search match"
   ]) {
     assert.ok(html.includes(description), description);
   }
